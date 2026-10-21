@@ -1,0 +1,75 @@
+name: Publish synchronized site
+
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mirror.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: synchronized-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read the shared source
+        uses: actions/checkout@v6
+        with:
+          repository: cluster2600/cluster2600.github.io
+          ref: main
+          path: site
+          persist-credentials: false
+
+      - name: Check for a new source revision
+        id: source
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(git -C site rev-parse HEAD)
+          published=$(curl --fail --silent --show-error --max-time 20 https://maximedegrenus.github.io/source-revision.txt || true)
+          if [ "$revision" != "$published" ] || [ "$EVENT_NAME" != schedule ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          echo "$revision" > site/source-revision.txt
+
+      - name: Adapt the public address
+        if: steps.source.outputs.changed == 'true'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path('site/index.html')
+          html = page.read_text(encoding='utf-8')
+          html = html.replace('content="https://cluster2600.github.io/', 'content="https://maximedegrenus.github.io/')
+          page.write_text(html, encoding='utf-8')
+          assert Path('site/assets/team-original.webp').is_file()
+          PY
+
+      - name: Configure Pages
+        if: steps.source.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Package the synchronized site
+        if: steps.source.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Publish the synchronized site
+        if: steps.source.outputs.changed == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
