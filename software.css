@@ -46,3 +46,16 @@
  .software-page main > .software-project { padding-bottom: 36px; }
 }
 @media(prefers-reduced-motion: reduce) { .thumb-image img { transition: none; } }
+
+/* Six selected projects, with PorscheParts first. */
+.software-page .visual-index { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.thumb-porscheparts img { object-fit: contain; background: #fff; }
+.project-porscheparts .software-figure img { max-height: 620px; object-fit: contain; }
+.porscheparts-motion { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+.porscheparts-motion summary { cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.porscheparts-motion img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; margin-top: 20px; }
+.porscheparts-motion p { font-size: 12px; }
+@media(max-width:600px) {
+ .software-page .visual-index { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .software-page .visual-index a:last-child { grid-column: auto; max-width: none; }
+}
