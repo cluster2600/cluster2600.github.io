@@ -120,12 +120,21 @@
 .hero-video{display:block;width:100%;border:1px solid #48605d;background:#000}
 .evidence{display:grid;grid-template-columns:1fr 1fr;gap:16px}.evidence .col{background:white;border:1px solid var(--line);padding:24px}
 .evidence h3{margin:0 0 14px;font-size:19px}.evidence ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}.evidence li{margin:0 0 8px}
-@media(max-width:900px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr 1fr}header nav{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}header .links{display:flex;overflow-x:auto;white-space:nowrap;gap:20px;-webkit-overflow-scrolling:touch}header nav .btn{display:inline-flex;min-height:44px;align-items:center}}@media(max-width:620px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr}}
+@media(max-width:900px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr 1fr}header nav{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}header .links{display:flex !important;overflow-x:auto;white-space:nowrap;gap:20px;-webkit-overflow-scrolling:touch}header nav .btn{display:inline-flex !important;min-height:44px;align-items:center}}@media(max-width:620px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr}}
+
+.figure{background:white;border:1px solid var(--line);padding:24px}.figure svg{display:block;width:100%;height:auto}.figure figcaption,.cap{font-size:12px;color:var(--muted);margin-top:12px}
+.shot{width:100%;display:block;border:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.kpi{background:white;border:1px solid var(--line);padding:22px}.kpi .v{font-size:34px;letter-spacing:-.04em;line-height:1.1}.kpi .l{font-size:12px;color:var(--muted);margin-top:8px}.kpi.o{border-top:3px solid var(--orange)}
+.hero-art img{display:block;width:100%;margin:16px 0}video{display:block;width:100%;background:#000;border:1px solid var(--line)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hero-video{display:block;width:100%;border:1px solid #48605d;background:#000}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:16px}.evidence .col{background:white;border:1px solid var(--line);padding:24px}
+.evidence h3{margin:0 0 14px;font-size:19px}.evidence ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}.evidence li{margin:0 0 8px}
+@media(max-width:900px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr 1fr}header nav{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}header .links{display:flex !important;overflow-x:auto;white-space:nowrap;gap:20px;-webkit-overflow-scrolling:touch}header nav .btn{display:inline-flex !important;min-height:44px;align-items:center}}@media(max-width:620px){.two,.kpis,.gallery,.evidence{grid-template-columns:1fr}}
 .logo-text{font-weight:700;letter-spacing:.18em;font-size:22px}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="draft">Concept study · simulation results, not measurements · renders from the digital twin, not photographs</div>
 <header><nav class="wrap" aria-label="Main navigation"><a href="https://cluster2600.github.io/" aria-label="Twin-45 home"><span class="logo-text">TWIN-45</span></a>
-<div class="links"><a href="#film">Film</a><a href="#twin-today">Twin today</a><a href="#site">Site</a><a href="#module">Module</a><a href="#swap">Maintenance</a><a href="#build">Engineering</a><a href="#evidence">Evidence</a></div>
+<div class="links"><a href="#film">Film</a><a href="#twin-today">Twin today</a><a href="#site">Site</a><a href="#module">Module</a><a href="#swap">Maintenance</a><a href="#build">Engineering</a><a href="#technical">Technical</a><a href="#evidence">Evidence</a></div>
 <a class="btn outline" href="#film">Watch the film <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main">
 <div class="hero"><div class="wrap"><div class="hero-grid"><div><span class="eyebrow">GemaPOD Twin-45 · NVIDIA B300</span>
@@ -187,6 +196,29 @@
 <tr><th>Fire</th><td>TEK17, NS 3960, NS-EN 15004</td><td>IG-541 inert gas with technician lock-off; 8 m between modules</td></tr>
 <tr><th>Structure</th><td>NS-EN 1991-1-3 (snow)</td><td>Snow canopy; plinths every 2.25 m under the joint</td></tr>
 <tr><th>Noise</th><td>T-1442</td><td>Dry-cooler layout study targets 45 dB(A) at night at the nearest dwellings</td></tr></tbody></table></div></div></section>
+
+<section id="technical" class="tech"><div class="wrap"><div class="section-head"><div><span class="eyebrow">06 · Technical basis</span><h2>The numbers behind the pictures.</h2></div><p>Pre-design calculations and simulation models — methods, assumptions and limits stated with every figure. Nothing on this page is a measurement.</p></div>
+<div class="kpis"><div class="kpi o"><div class="v">22 kV</div><div class="l">grid connection (design basis)</div></div><div class="kpi"><div class="v">2N</div><div class="l">per module side: 2,000 kVA transformer + 1,600 kW UPS</div></div>
+<div class="kpi"><div class="v">21.5 L/s</div><div class="l">TCS coolant flow per module (pump 95 kPa · 3.1 kW)</div></div><div class="kpi"><div class="v">1.009</div><div class="l">partial PUE of the liquid loops (1D model)</div></div></div>
+<div class="comparison"><table><caption>Electrical — pandapower load flow, IEC 60909 short-circuit (pre-design)</caption><thead><tr><th>Item</th><th>Result</th><th>Consequence</th></tr></thead><tbody>
+<tr><th>Voltage drop</th><td>1.0 % at the furthest PDU (2.1 % with feed A lost)</td><td>Within design allowance</td></tr>
+<tr><th>Fault level</th><td>28.6 kA prospective</td><td>Above the assumed 10 kA equipment rating — switchgear uprating required</td></tr>
+<tr><th>Flicker</th><td>Pst 1.19 (≈2× assumed allowance)</td><td>GPU power smoothing required</td></tr>
+<tr><th>Earthing</th><td>127 V earth rise on a board fault</td><td>Local earth ring + bonding ≥95 mm²</td></tr>
+<tr><th>Resilience</th><td>Without UPS, TCS hits 40 °C in 34 s after grid loss</td><td>Dry-cooler fans and FWS pumps on UPS (design rule)</td></tr></tbody></table></div>
+<div class="comparison"><table><caption>Thermal loops — 1D model (loop1d), 32 °C design hour</caption><thead><tr><th>Loop</th><th>Key figures</th><th>Limits / risks</th></tr></thead><tbody>
+<tr><th>TCS (technology cooling)</th><td>21.5 L/s per module; supply/return 39.4 / 49.4 °C; 0 h above the 40 °C supply limit</td><td>Row E has no dry-cooler redundancy: 47.4 °C with one unit lost</td></tr>
+<tr><th>FWS (facility water)</th><td>PG50 propylene-glycol required (PG25/PG30 freeze above −31 °C)</td><td>Pump trip → TCS 40 °C in 24 s: standby pump must auto-start</td></tr>
+<tr><th>Distribution</th><td>Velocities well below 2.5 m/s; DN250 per-row headers adequate</td><td>A shared header for 7 modules would need DN300</td></tr>
+<tr><th>Rear doors</th><td>20 °C door supply vs 21.8 °C maximum dew point (ERA5)</td><td>Dew-point reset on the door supply required</td></tr></tbody></table></div>
+<div class="comparison"><table><caption>CFD &amp; structure — methods and sensitivity</caption><thead><tr><th>Study</th><th>Method</th><th>Headline result</th></tr></thead><tbody>
+<tr><th>Interior air</th><td>OpenFOAM buoyantSimpleFoam; coarse 5 cm / fine 2.5 cm meshes</td><td>Fine mesh reads ≈1.1 K hotter — margins &lt;1 K not quoted; first module instrumented</td></tr>
+<tr><th>Surrogate</th><td>POD basis (17 modes) + PhysicsNeMo network; 740,144 cells/case recorded</td><td>Healthy-door error 0.06–0.21 K; failed-door 2.0–2.8 K → CFD required there</td></tr>
+<tr><th>Outdoor recirculation</th><td>37 wind cases (direction × speed), dry-cooler intake rise</td><td>Worst A3 +8.29 K mean (NW, 3 m/s); 3 m stacks −32% — layout revision required</td></tr>
+<tr><th>IG-541 discharge</th><td>rhoReactingBuoyantFoam, regulated discharge</td><td>42 % concentration in 61 s; 29 % after 10 min hold; leakage ≤661 cm²</td></tr>
+<tr><th>Structure</th><td>Eurocode pre-design, snow canopy + joint on plinths @2.25 m</td><td>Max utilisation 0.59 at sk = 4.5 kN/m²; open half sags 624 mm without its truss</td></tr>
+<tr><th>Weather basis</th><td>ERA5, Hov 2016–2025</td><td>−26…32 °C; snow to 1.22 m (181 days); gusts 25.3 m/s; dew point 21.8 °C</td></tr></tbody></table></div>
+<p class="note"><b>Software stack (verified versions):</b> OpenFOAM v2606 (ESI) · Isaac Sim 6.2 / Kit 110.4 for final renders, DSX rebuilt on Kit 110.1.2 for verified live streaming · OpenUSD (25.11 in Isaac; 26.11 standalone) · PhysicsNeMo 2.3 (surrogate retrain pending) · pandapower (IEC 60909) · NVIDIA Omniverse RTX rendering.</p></div></section>
 
 <section id="evidence"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Evidence</span><h2>Verified today. Open items, openly.</h2></div><p>Every figure traces to a named simulation dataset. Both columns below are current as of December 2026.</p></div>
 <div class="evidence"><div class="col"><h3>Verified in the twin</h3><ul>
