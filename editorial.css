@@ -294,3 +294,10 @@ footer .section-intro p, .editorial-home footer p { color: #C9D4CC; }
 .oss-count { font-size: 10.5px; font-family: "Selectric Mono", monospace; color: #59616a; }
 @media (max-width: 900px) { .oss-logo-wall { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 560px) { .oss-logo-wall { grid-template-columns: repeat(3, 1fr); } .oss-logo-wall a { min-height: 104px; } }
+
+/* v39 (2026-12-11): animated torsion-simulation media in the main-page software section.
+   Animated WebP with still fallback under prefers-reduced-motion (see <picture> in index.html). */
+.oss-media { margin: 24px 0 6px; }
+.oss-media img { width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; display: block; border: 1px solid #1c2e31; border-radius: 6px; background: #10151a; }
+.oss-media figcaption { font-family: "Selectric Mono", monospace; font-size: 12px; color: #59616a; margin-top: 8px; line-height: 1.5; }
+.oss-media figcaption a { color: var(--sig); }
