@@ -194,8 +194,8 @@ footer .section-intro h2, footer h2 { font-family: Archivo, sans-serif; font-wei
 footer .footer-email { font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(20px, 3vw, 36px); color: var(--sig); text-decoration: none; word-break: break-all; }
 footer .footer-email:hover { text-decoration: underline; }
 footer .button-secondary { border: 1.5px solid rgba(242,239,233,.5); border-radius: 999px; padding: 12px 22px; text-decoration: none; display: inline-block; color: #F4EFE6; }
-footer a.button-secondary { color: #F4EFE6; }
-footer .hero-actions .button-secondary { color: #F4EFE6; }
+.editorial-home footer a.button-secondary { color: #F4EFE6; }
+.editorial-home footer .hero-actions .button-secondary { color: #F4EFE6; }
 .editorial-home .footer-email { color: #C9A24B; }
 .newsletter-band .eyebrow, .newsletter-latest-label { color: #C9A24B; }
 footer .button-secondary:hover { border-color: #fff; }
