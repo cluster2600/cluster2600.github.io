@@ -7,6 +7,8 @@
 <style>
 :root{--ink:#0a0f14;--ink2:#11181f;--paper:#f2efe9;--accent:#ff5c00;--muted:#5b6b72;--line:rgba(10,15,20,.14);--line-l:rgba(242,239,233,.18);--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+img{height:auto}
+video{height:auto}
 body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
@@ -19,7 +21,7 @@ p{margin:0 0 1em}ul{margin:0}
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
 header nav{display:flex;align-items:center;gap:28px;min-height:72px}
 header.scrolled{background:rgba(10,15,20,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-l)}
-.logo-text{font-family:Archivo,sans-serif;font-weight:900;font-size:22px;letter-spacing:.14em;color:#fff;text-decoration:none}
+.logo-text{font-family:Archivo,sans-serif;font-weight:900;font-size:22px;letter-spacing:.14em;color:#fff;text-decoration:none;white-space:nowrap}
 .logo-text i{display:inline-block;width:9px;height:9px;background:var(--accent);margin-left:3px}
 header .links{display:flex;gap:26px;margin-left:auto}
 header .links a{color:rgba(255,255,255,.82);text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
