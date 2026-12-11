@@ -270,3 +270,9 @@ footer .footer-meta a { color: #E8EFEA; }
   .site-header nav { gap: 8px 14px; font-size: 10.5px; letter-spacing: .1em; }
   .site-header nav .nav-malt { padding: 8px 13px; font-size: 10.5px; }
 }
+
+/* v36 (2026-12-11): hero H1 sentence-case fix (styles.css h1 is uppercase), proper underline
+   for the manifesto highlight (no more bar through descenders), footer intro contrast. */
+.editorial-home h1.hero-manifesto { text-transform: none; font-weight: 800; font-size: clamp(32px, 4.2vw, 54px); }
+.editorial-home .hero-manifesto span { background: none; text-decoration: underline; text-decoration-color: var(--sig); text-decoration-thickness: .13em; text-underline-offset: .14em; }
+footer .section-intro p, .editorial-home footer p { color: #C9D4CC; }
