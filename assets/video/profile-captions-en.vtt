@@ -1,34 +1,34 @@
 WEBVTT
 
-00:00:00.120 --> 00:00:03.320
+00:00:00.800 --> 00:00:04.200
 Some systems are not allowed to fail.
 
-00:00:03.870 --> 00:00:11.630
+00:00:04.280 --> 00:00:12.240
 Banking. Hospitals. Science. Telecoms at global scale.
 
-00:00:15.180 --> 00:00:17.980
+00:00:12.320 --> 00:00:15.320
 My name is Maxime Grenu.
 
-00:00:22.530 --> 00:00:29.570
+00:00:16.120 --> 00:00:23.360
 When a 160-terabyte storage array went down, I led the recovery around the clock — Sunday to Friday noon.
 
-00:00:30.120 --> 00:00:35.640
+00:00:23.440 --> 00:00:29.160
 I delivered a university campus in Singapore without leaving Switzerland.
 
-00:00:36.190 --> 00:00:44.190
+00:00:29.240 --> 00:00:37.440
 Then I built the infrastructure behind AI products — multi-model services, guardrails, observability.
 
-00:00:44.740 --> 00:00:51.540
+00:00:37.520 --> 00:00:44.520
 A100 clusters for science. Five datacentres for a Swiss bank, under FINMA audit.
 
-00:00:52.090 --> 00:01:00.090
+00:00:44.600 --> 00:00:52.800
 Today I industrialise AI — and I test it like everything else: installed is not commissioned.
 
-00:01:00.640 --> 00:01:09.680
+00:00:52.880 --> 00:01:02.120
 Off hours: scanned Porsche metal, political accountability data, two papers, and a course that is actually live.
 
-00:01:10.230 --> 00:01:15.190
+00:01:02.200 --> 00:01:07.360
 Still the same discipline — measure first, claim later.
 
-00:01:15.740 --> 00:01:23.180
+00:01:07.440 --> 00:01:15.080
 I build AI infrastructure. I lead teams. I make critical systems work.
