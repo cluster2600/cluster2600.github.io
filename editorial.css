@@ -239,3 +239,11 @@ footer a { color: var(--paperx); }
 
 .malt-icon { width:16px; height:16px; vertical-align:-2px; margin-right:6px; }
 .site-header nav .nav-malt .malt-icon { filter:brightness(0) invert(1); }
+
+.profile-film { display:grid; grid-template-columns:1fr 1.6fr; gap:36px; align-items:center; padding:56px 0; border-top:1px solid #d8d2c4; }
+.profile-film h2 { font-size:42px; line-height:1.1; margin:10px 0 16px; }
+.profile-film figure { margin:0; }
+.profile-film video { width:100%; height:auto; display:block; background:#0d1114; border-radius:6px; }
+.film-disclosure { font-size:15px; color:#59616a; margin:14px 0 20px; }
+button.film-sound-btn { cursor:pointer; font:inherit; }
+@media (max-width:900px) { .profile-film { grid-template-columns:1fr; } }
