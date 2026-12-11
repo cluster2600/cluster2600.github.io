@@ -283,3 +283,14 @@ footer .section-intro p, .editorial-home footer p { color: #C9D4CC; }
   .site-header nav::-webkit-scrollbar { display: none; }
   .site-header nav a { white-space: nowrap; flex: 0 0 auto; }
 }
+
+/* v38 (2026-12-11): upstream-contribution logo wall on the main page (assets/oss-logos/,
+   extracted from opensource/opensource-contributions.svg). Uniform cells, contain-fit logos. */
+.oss-logo-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 22px 0 26px; }
+.oss-logo-wall a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 12px 8px 10px; border: 1px solid #d8d2c4; border-radius: 8px; background: #fff; text-decoration: none; min-height: 118px; transition: transform .25s, border-color .25s; }
+.oss-logo-wall a:hover { transform: translateY(-3px); border-color: var(--sig); }
+.oss-logo-wall img { height: 42px; width: auto; max-width: 92px; object-fit: contain; }
+.oss-name { font-size: 11.5px; font-family: "Selectric Mono", monospace; color: var(--inkx); text-align: center; line-height: 1.25; }
+.oss-count { font-size: 10.5px; font-family: "Selectric Mono", monospace; color: #59616a; }
+@media (max-width: 900px) { .oss-logo-wall { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .oss-logo-wall { grid-template-columns: repeat(3, 1fr); } .oss-logo-wall a { min-height: 104px; } }
