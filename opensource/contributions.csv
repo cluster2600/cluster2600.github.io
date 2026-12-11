@@ -1,27 +1,293 @@
 ﻿Type,Repository,Number,Title,Status,Created,Merged,URL
-PR,ddddddO/packemon,296,Fix failing tests and run go test in CI,Open,2026-10-20T13:02:48Z,,https://github.com/ddddddO/packemon/pull/296
-PR,ddddddO/packemon,295,Filter IPv6 frames in TLSv1.2 custom impl for IPv6 on mac/win,Open,2026-10-20T13:01:19Z,,https://github.com/ddddddO/packemon/pull/295
-PR,ddddddO/packemon,294,Skip nil links in tc.Close and return close errors,Open,2026-10-20T13:00:51Z,,https://github.com/ddddddO/packemon/pull/294
-PR,ddddddO/packemon,293,Receive frames up to 65536 bytes on Linux,Open,2026-10-20T12:59:59Z,,https://github.com/ddddddO/packemon/pull/293
-PR,ddddddO/packemon,292,Fix offset of ICMPv6 Router Solicitation options,Open,2026-10-20T12:57:33Z,,https://github.com/ddddddO/packemon/pull/292
-PR,ddddddO/packemon,291,Fix checksum calculation and IPv4 fragment offset encoding,Open,2026-10-20T12:56:52Z,,https://github.com/ddddddO/packemon/pull/291
-PR,ddddddO/packemon,290,Fix panics when showing packet details in Monitor,Open,2026-10-20T12:55:28Z,,https://github.com/ddddddO/packemon/pull/290
+Issue,isaac-sim/IsaacSim,983,"[Bug] Kit 109 livestream.webrtc 9.1.1: signaling works but sessions never reach media (no SDP exchange, UDP 47998 never bound); Kit 110 works on same host",Open,2026-12-10T06:22:30Z,,https://github.com/isaac-sim/IsaacSim/issues/983
+Issue,NVIDIA-Omniverse/kit-usd-agents,11,ovgenai-reindex: whole bundle aborts on deterministic content-safety 422 — isolate flagged items instead of retrying the batch,Open,2026-12-09T20:35:03Z,,https://github.com/NVIDIA-Omniverse/kit-usd-agents/issues/11
+Issue,NVIDIA-Omniverse/kit-usd-agents,10,Shipped FAISS bundles + default configs pin retired nvidia/nemotron-3-embed-1b (410 Gone) — semantic search dead out of the box,Open,2026-12-09T20:32:49Z,,https://github.com/NVIDIA-Omniverse/kit-usd-agents/issues/10
+PR,career-ops-hq/career-ops,5802,sign: @cluster2600,Closed without merge,2026-10-24T07:33:28Z,,https://github.com/career-ops-hq/career-ops/pull/5802
+Issue,ddddddO/packemon,297,スクラッチ実装と gopacket の差分テストの提案,Open,2026-10-20T13:45:45Z,,https://github.com/ddddddO/packemon/issues/297
+PR,ddddddO/packemon,296,Fix failing tests and run go test in CI,Merged,2026-10-20T13:02:48Z,2026-10-25T02:13:12Z,https://github.com/ddddddO/packemon/pull/296
+PR,ddddddO/packemon,295,Filter IPv6 frames in TLSv1.2 custom impl for IPv6 on mac/win,Merged,2026-10-20T13:01:19Z,2026-10-25T05:53:20Z,https://github.com/ddddddO/packemon/pull/295
+PR,ddddddO/packemon,294,Skip nil links in tc.Close and return close errors,Merged,2026-10-20T13:00:51Z,2026-10-25T05:34:19Z,https://github.com/ddddddO/packemon/pull/294
+PR,ddddddO/packemon,293,Receive frames up to 65536 bytes on Linux,Merged,2026-10-20T12:59:59Z,2026-10-25T05:48:35Z,https://github.com/ddddddO/packemon/pull/293
+PR,ddddddO/packemon,292,Fix offset of ICMPv6 Router Solicitation options,Merged,2026-10-20T12:57:33Z,2026-10-25T05:22:47Z,https://github.com/ddddddO/packemon/pull/292
+PR,ddddddO/packemon,291,Fix checksum calculation and IPv4 fragment offset encoding,Merged,2026-10-20T12:56:52Z,2026-10-25T05:19:16Z,https://github.com/ddddddO/packemon/pull/291
+PR,ddddddO/packemon,290,Fix panics when showing packet details in Monitor,Merged,2026-10-20T12:55:28Z,2026-10-25T03:27:41Z,https://github.com/ddddddO/packemon/pull/290
+Issue,ddddddO/packemon,289,スクラッチ版 TLS の premaster secret と Finished 検証について（質問）,Open,2026-10-20T07:55:28Z,,https://github.com/ddddddO/packemon/issues/289
+Issue,ddddddO/packemon,288,main でテストが2件失敗している（CI でのテスト実行の提案）,Closed,2026-10-20T07:55:25Z,,https://github.com/ddddddO/packemon/issues/288
+Issue,ddddddO/packemon,287,mac/win: IPv6 の TLSv1.2 スクラッチ実装で応答が読み飛ばされる,Closed,2026-10-20T07:55:22Z,,https://github.com/ddddddO/packemon/issues/287
+Issue,ddddddO/packemon,286,eBPF のアタッチに失敗すると終了時に panic する,Closed,2026-10-20T07:55:18Z,,https://github.com/ddddddO/packemon/issues/286
+Issue,ddddddO/packemon,285,Linux の Monitor で 1500 バイトを超えるフレームが切り詰められる,Closed,2026-10-20T07:55:13Z,,https://github.com/ddddddO/packemon/issues/285
+Issue,ddddddO/packemon,284,ICMPv6 Router Solicitation が Monitor に表示されない,Closed,2026-10-20T07:55:10Z,,https://github.com/ddddddO/packemon/issues/284
+Issue,ddddddO/packemon,283,チェックサム計算と IPv4 Fragment Offset のエンコードの不具合,Closed,2026-10-20T07:55:07Z,,https://github.com/ddddddO/packemon/issues/283
+Issue,ddddddO/packemon,282,Monitor: パケット詳細を表示すると panic して終了する（ICMPv4 エラーメッセージ / DNS）,Closed,2026-10-20T07:55:03Z,,https://github.com/ddddddO/packemon/issues/282
+Issue,adamantine-sim/adamantine,503,Input validation always rejects file-based material deposition,Closed,2026-10-16T14:43:15Z,,https://github.com/adamantine-sim/adamantine/issues/503
+Issue,adamantine-sim/adamantine,502,Cooling rate in Microstructure is missing parentheses,Closed,2026-10-16T14:43:11Z,,https://github.com/adamantine-sim/adamantine/issues/502
+Issue,adamantine-sim/adamantine,501,von Mises stress omits sigma_xz and counts sigma_yz twice,Closed,2026-10-16T14:43:08Z,,https://github.com/adamantine-sim/adamantine/issues/501
 PR,alibaba/zvec,539,feat(tools): opt-in SquaredEuclidean micro-benchmark (tools/core),Closed without merge,2026-06-29T12:25:17Z,,https://github.com/alibaba/zvec/pull/539
-PR,ai-swiss/base,20,Fix/base init test checkout path,Open,2026-06-28T20:00:41Z,,https://github.com/ai-swiss/base/pull/20
-PR,ai-swiss/base,19,Chore/trim speculative config,Open,2026-06-28T19:59:53Z,,https://github.com/ai-swiss/base/pull/19
-PR,ai-swiss/base,18,docs(i18n): traductions allemande et italienne du site + diagrammes mermaid,Open,2026-06-28T18:58:34Z,,https://github.com/ai-swiss/base/pull/18
-PR,ai-swiss/base,17,"feat(base-llm): orchestration multi-modeles (MoA, Triumvirat) et supervision Langfuse",Open,2026-06-28T18:58:32Z,,https://github.com/ai-swiss/base/pull/17
+PR,ai-swiss/base,20,Fix/base init test checkout path,Closed without merge,2026-06-28T20:00:41Z,,https://github.com/ai-swiss/base/pull/20
+PR,ai-swiss/base,19,Chore/trim speculative config,Closed without merge,2026-06-28T19:59:53Z,,https://github.com/ai-swiss/base/pull/19
+PR,ai-swiss/base,18,docs(i18n): traductions allemande et italienne du site + diagrammes mermaid,Closed without merge,2026-06-28T18:58:34Z,,https://github.com/ai-swiss/base/pull/18
+PR,ai-swiss/base,17,"feat(base-llm): orchestration multi-modeles (MoA, Triumvirat) et supervision Langfuse",Closed without merge,2026-06-28T18:58:32Z,,https://github.com/ai-swiss/base/pull/17
+Issue,alibaba/zvec,535,Proposal: opt-in benchmarks/ harness for per-query scan throughput (ThreadPool + SIMD dispatch),Closed,2026-06-28T08:29:36Z,,https://github.com/alibaba/zvec/issues/535
 PR,alibaba/zvec,534,"perf(quantizer): make MatrixRotator::rotate row-contiguous (loop interchange, ~12-15x)",Closed without merge,2026-06-27T13:45:12Z,,https://github.com/alibaba/zvec/pull/534
+Issue,alibaba/zvec,533,[Enhance]: MatrixRotator::rotate() strided column access — loop interchange gives ~12–15× single-thread speedup,Closed,2026-06-27T13:32:00Z,,https://github.com/alibaba/zvec/issues/533
 PR,yanetniguse/agristreamlit,1,Terrain & water-budget irrigation planning (+ crop-model fix),Open,2026-06-26T06:51:35Z,,https://github.com/yanetniguse/agristreamlit/pull/1
+PR,originai-ch/koony,216,"fix(persona): emoji_directive biased to présents+variés, not 'rarely' (#198)",Merged,2026-06-23T12:24:07Z,2026-06-23T13:46:54Z,https://github.com/originai-ch/koony/pull/216
+PR,originai-ch/koony,215,"fix(qa): LiveBackend matches trace by sent text, not session (#209 follow-up)",Merged,2026-06-23T12:06:06Z,2026-06-23T13:46:04Z,https://github.com/originai-ch/koony/pull/215
+PR,originai-ch/koony,214,docs(levels): pin N1/N2 identical-body as intentional per doc 02 (#210),Merged,2026-06-23T11:53:24Z,2026-06-23T11:57:41Z,https://github.com/originai-ch/koony/pull/214
+PR,originai-ch/koony,213,fix(runtime): qa_mode test users bypass the invite-only allowlist (#212),Merged,2026-06-23T11:50:28Z,2026-06-23T11:57:25Z,https://github.com/originai-ch/koony/pull/213
+Issue,originai-ch/koony,212,Live QA blocked by tg_allowlist — need a whitelisted test chat (or qa-user bypass) for scenario validation,Open,2026-06-23T07:26:24Z,,https://github.com/originai-ch/koony/issues/212
+PR,originai-ch/koony,211,"fix(style): emojis present + varied, not suppressed to zero (#198)",Merged,2026-06-23T07:20:21Z,2026-06-23T11:45:59Z,https://github.com/originai-ch/koony/pull/211
+Issue,originai-ch/koony,210,Relationship levels: N1 and N2 behavior texts are byte-identical — verify against CEO doc 02,Closed,2026-06-23T06:39:49Z,,https://github.com/originai-ch/koony/issues/210
+PR,originai-ch/koony,209,feat(qa): architect live conversation test robot — robot talks to Kelia (ADR-0007),Merged,2026-06-23T06:30:49Z,2026-06-23T11:45:39Z,https://github.com/originai-ch/koony/pull/209
+Issue,originai-ch/koony,208,claude-review workflow fails: GitHub App not installed + ANTHROPIC_API_KEY secret missing,Open,2026-06-23T06:19:02Z,,https://github.com/originai-ch/koony/issues/208
+PR,originai-ch/koony,207,fix(style): iterate brevity reduction until under ceiling (#204),Merged,2026-06-23T06:12:11Z,2026-06-23T06:56:04Z,https://github.com/originai-ch/koony/pull/207
+PR,originai-ch/koony,206,Add Claude Code GitHub Workflow,Merged,2026-06-22T19:47:59Z,2026-06-22T19:48:13Z,https://github.com/originai-ch/koony/pull/206
+PR,originai-ch/koony,205,feat(qa): Langfuse CEO-asks validator + validation log,Merged,2026-06-22T19:41:59Z,2026-06-22T19:48:35Z,https://github.com/originai-ch/koony/pull/205
+Issue,originai-ch/koony,204,Brevity: 10 replies still too long after the reduction pass (style.still_long),Closed,2026-06-22T19:15:43Z,,https://github.com/originai-ch/koony/issues/204
+Issue,originai-ch/koony,203,"Tail latency: p95 17.7s, max 80s on Friday — long LLM generations",Open,2026-06-22T19:15:17Z,,https://github.com/originai-ch/koony/issues/203
+Issue,originai-ch/koony,202,Kelia drifts into assistant mode on task requests (long lists/advice) — breaks persona + brevity + latency,Open,2026-06-22T19:15:15Z,,https://github.com/originai-ch/koony/issues/202
+Issue,originai-ch/koony,201,Deploy main → instance-a to activate qa_mode / no_fire logging / photo-timing / audio diagnosis,Closed,2026-06-22T18:12:03Z,,https://github.com/originai-ch/koony/issues/201
+Issue,originai-ch/koony,200,Exact text scenarios under-trigger in prod: mostly tone-only (compass_follow 11 vs llm_compass_tone 50),Open,2026-06-22T18:12:02Z,,https://github.com/originai-ch/koony/issues/200
+Issue,originai-ch/koony,199,"Prod canon/persona breaks: canon-adherence 0×23, in_persona 0×15 (Langfuse eval)",Open,2026-06-22T18:11:59Z,,https://github.com/originai-ch/koony/issues/199
+Issue,originai-ch/koony,198,Emojis nearly absent in production replies (3/400) — CEO « emojis présents » failing live,Open,2026-06-22T18:11:56Z,,https://github.com/originai-ch/koony/issues/198
+PR,originai-ch/koony,197,"feat: issue follow-ups — photo timing (#182), video e2e (#183), scalability + scenario-field docs (#193, #192)",Merged,2026-06-22T17:28:36Z,2026-06-22T17:30:32Z,https://github.com/originai-ch/koony/pull/197
+PR,originai-ch/koony,196,feat(qa): conversation test bot — scripted multi-turn runner (#190),Merged,2026-06-22T17:17:39Z,2026-06-22T17:17:55Z,https://github.com/originai-ch/koony/pull/196
+PR,originai-ch/koony,195,feat(qa): conversation test bot — scripted multi-turn runner (#190),Closed without merge,2026-06-22T16:55:43Z,,https://github.com/originai-ch/koony/pull/195
+PR,originai-ch/koony,194,feat(qa): QA mode + level override + scenario logs + reactive E2E suite (#188/#189/#191),Merged,2026-06-22T15:34:43Z,2026-06-22T17:16:06Z,https://github.com/originai-ch/koony/pull/194
+Issue,originai-ch/koony,193,Architecture & scalability documentation (meeting Issue 016),Closed,2026-06-22T15:23:09Z,,https://github.com/originai-ch/koony/issues/193
+Issue,originai-ch/koony,192,Clean/simplify scenario runtime files (meeting Issue 010),Closed,2026-06-22T15:23:07Z,,https://github.com/originai-ch/koony/issues/192
+Issue,originai-ch/koony,191,Structured logging for scenario/media decisions (meeting Issue 015),Closed,2026-06-22T15:23:05Z,,https://github.com/originai-ch/koony/issues/191
+Issue,originai-ch/koony,190,Automated conversation test bot (meeting Issue 007),Closed,2026-06-22T15:23:04Z,,https://github.com/originai-ch/koony/issues/190
+Issue,originai-ch/koony,189,Level override for QA test users (meeting Issue 008),Closed,2026-06-22T15:23:01Z,,https://github.com/originai-ch/koony/issues/189
+Issue,originai-ch/koony,188,QA mode: bypass token/media limits for test users (meeting Issue 006),Closed,2026-06-22T15:22:59Z,,https://github.com/originai-ch/koony/issues/188
+PR,originai-ch/koony,187,docs(meeting): keep only the Koony technical track (redact commercial/HR),Merged,2026-06-19T13:11:33Z,2026-06-19T13:11:36Z,https://github.com/originai-ch/koony/pull/187
+PR,originai-ch/koony,186,docs(qa): canonical manual test pack — non-proactive text (Issue 003),Merged,2026-06-19T12:59:27Z,2026-06-22T15:23:48Z,https://github.com/originai-ch/koony/pull/186
+PR,originai-ch/koony,185,"fix(photo): accompanying caption + varied text (WIP, #182)",Merged,2026-06-19T12:59:09Z,2026-06-22T15:23:53Z,https://github.com/originai-ch/koony/pull/185
+Issue,originai-ch/koony,184,"Fine-tuning: response timing, inter-message gaps, token-cost verification",Open,2026-06-19T12:55:39Z,,https://github.com/originai-ch/koony/issues/184
+Issue,originai-ch/koony,183,Outbound video support (« faire les vidéos »),Open,2026-06-19T12:55:37Z,,https://github.com/originai-ch/koony/issues/183
+Issue,originai-ch/koony,182,"Photo request: instant timing, missing caption, no context, fixed image",Open,2026-06-19T12:55:35Z,,https://github.com/originai-ch/koony/issues/182
+Issue,originai-ch/koony,181,Verify level-2 reactive behaviour works,Open,2026-06-19T12:55:33Z,,https://github.com/originai-ch/koony/issues/181
+Issue,originai-ch/koony,180,Level 1: audio scenario regression — triggers no longer send audio,Open,2026-06-19T12:55:30Z,,https://github.com/originai-ch/koony/issues/180
+Issue,originai-ch/koony,179,Level 1: reactive text scenarios must return the EXACT canonical responses,Closed,2026-06-19T12:55:28Z,,https://github.com/originai-ch/koony/issues/179
+Issue,originai-ch/koony,178,Level 1: explicit/undress request must refuse AND preserve progression,Closed,2026-06-19T12:55:25Z,,https://github.com/originai-ch/koony/issues/178
+Issue,originai-ch/koony,177,Reactive text: no dashes / tirets (« pas de – »),Closed,2026-06-19T12:55:23Z,,https://github.com/originai-ch/koony/issues/177
+Issue,originai-ch/koony,176,"Reactive text: emojis varied + present, never repeated",Closed,2026-06-19T12:55:21Z,,https://github.com/originai-ch/koony/issues/176
+PR,originai-ch/koony,175,docs(meeting): 2026-06-19 issues/todos/tests + reactive-text test pack,Merged,2026-06-19T12:53:50Z,2026-06-19T12:53:52Z,https://github.com/originai-ch/koony/pull/175
+PR,originai-ch/koony,174,fix(voice): transcode to 16kHz mono mp3 before Whisper (fixes 400 on long audio),Merged,2026-06-19T09:23:23Z,2026-06-19T09:23:26Z,https://github.com/originai-ch/koony/pull/174
+PR,originai-ch/koony,173,fix(voice): raise voice/audio cap to 15 min,Merged,2026-06-19T09:15:35Z,2026-06-19T09:15:38Z,https://github.com/originai-ch/koony/pull/173
+PR,originai-ch/koony,172,fix(voice): raise inbound voice/audio cap 60s → 5 min (tunable),Merged,2026-06-19T09:10:05Z,2026-06-19T09:10:08Z,https://github.com/originai-ch/koony/pull/172
+PR,originai-ch/koony,171,"fix(voice): transcribe audio-FILE memos, not just voice notes",Merged,2026-06-19T08:58:36Z,2026-06-19T08:58:39Z,https://github.com/originai-ch/koony/pull/171
+PR,originai-ch/koony,170,feat(token-cap): degraded low-power mode instead of going silent,Merged,2026-06-19T06:53:08Z,2026-06-19T06:53:11Z,https://github.com/originai-ch/koony/pull/170
+PR,originai-ch/koony,169,"fix(token-cap): daily budget resets at Paris midnight, not rolling 24h",Merged,2026-06-19T06:41:11Z,2026-06-19T06:41:14Z,https://github.com/originai-ch/koony/pull/169
+PR,originai-ch/koony,168,ops(eval): cron the Langfuse evaluators every 30 min (idempotent),Merged,2026-06-19T06:24:55Z,2026-06-19T06:24:58Z,https://github.com/originai-ch/koony/pull/168
+PR,originai-ch/koony,167,feat(harness): fill the gaps — matrix_pass scores + in_persona/A6 evaluators,Merged,2026-06-19T06:13:19Z,2026-06-19T06:13:35Z,https://github.com/originai-ch/koony/pull/167
+PR,originai-ch/koony,166,"feat(harness): A10 scenario matrix runner (+ A13, Langfuse dataset + scores)",Merged,2026-06-18T17:56:34Z,2026-06-18T17:57:02Z,https://github.com/originai-ch/koony/pull/166
+PR,originai-ch/koony,165,feat(harness): A1 answer-source + A3/A4/A5 test modes + A9 tag audit,Merged,2026-06-18T17:45:50Z,2026-06-18T17:46:04Z,https://github.com/originai-ch/koony/pull/165
+PR,originai-ch/koony,164,"feat(proactive): proactive J1 opener + 7h/90% morning relance, staggered",Merged,2026-06-18T16:22:50Z,2026-06-18T16:23:03Z,https://github.com/originai-ch/koony/pull/164
+PR,originai-ch/koony,163,test(safety): lock the vulgarity gate into the safety-order contract (#83),Merged,2026-06-18T12:11:21Z,2026-06-18T12:11:38Z,https://github.com/originai-ch/koony/pull/163
+PR,originai-ch/koony,162,fix(persona): deterministic emoji anti-repeat (CEO: still same smileys),Merged,2026-06-18T12:04:07Z,2026-06-18T12:04:14Z,https://github.com/originai-ch/koony/pull/162
+PR,originai-ch/koony,161,fix(persona): stop the repeated-emoji + em-dash tells (boss feedback),Merged,2026-06-18T10:54:10Z,2026-06-18T11:38:32Z,https://github.com/originai-ch/koony/pull/161
+PR,originai-ch/koony,160,feat(persona): relationship-level canon rev.2 — delayed-not-denied wording (A6),Merged,2026-06-18T09:35:07Z,2026-06-18T09:51:58Z,https://github.com/originai-ch/koony/pull/160
+PR,originai-ch/koony,159,docs(ops): A2 — confirmed persona assignments (+ the vocal-asset gate finding),Merged,2026-06-18T09:20:46Z,2026-06-18T09:20:49Z,https://github.com/originai-ch/koony/pull/159
+PR,originai-ch/koony,158,chore(instance-a): enable image QA gate (qwen on Mac via Tailscale),Merged,2026-06-18T09:05:55Z,2026-06-18T09:05:58Z,https://github.com/originai-ch/koony/pull/158
+PR,originai-ch/koony,157,feat(image-gen): deformed-human quality gate (qwen2.5-vl) + retry,Merged,2026-06-18T08:54:04Z,2026-06-18T08:54:08Z,https://github.com/originai-ch/koony/pull/157
+PR,originai-ch/koony,156,docs(meetings): 2026-06-17 persona scenario testing & media generation,Closed without merge,2026-06-18T08:39:14Z,,https://github.com/originai-ch/koony/pull/156
+PR,originai-ch/koony,155,fix(image-gen): pin moderation client to api.openai.com (empty OPENAI_BASE_URL),Merged,2026-06-17T15:18:59Z,2026-06-17T15:19:03Z,https://github.com/originai-ch/koony/pull/155
+PR,originai-ch/koony,154,"feat(image-gen): real moderation (omni-moderation, fail-closed)",Merged,2026-06-17T15:14:56Z,2026-06-17T15:15:00Z,https://github.com/originai-ch/koony/pull/154
+PR,originai-ch/koony,153,feat(image-gen): IMAGE_GEN_MODEL override — Kelia uses PornMaster V4 Turbo,Merged,2026-06-17T15:04:36Z,2026-06-17T15:04:39Z,https://github.com/originai-ch/koony/pull/153
+PR,originai-ch/koony,152,docs(ops): document the FLUX image-generation feature,Merged,2026-06-17T15:00:42Z,2026-06-17T15:00:46Z,https://github.com/originai-ch/koony/pull/152
+PR,originai-ch/koony,151,fix(instance-a): map IMAGE_GEN_* into the runtime container,Merged,2026-06-17T14:54:48Z,2026-06-17T14:54:51Z,https://github.com/originai-ch/koony/pull/151
+PR,originai-ch/koony,150,feat(runtime): finish image-gen activation (s3 ref presign + gradio_client + Tailscale FLUX),Merged,2026-06-17T14:49:19Z,2026-06-17T14:49:44Z,https://github.com/originai-ch/koony/pull/150
+PR,originai-ch/koony,149,"feat(runtime): wire FLUX photo generation into the photo path (flag-gated, default off)",Merged,2026-06-17T14:14:46Z,2026-06-17T14:16:30Z,https://github.com/originai-ch/koony/pull/149
+PR,originai-ch/koony,148,"feat(runtime): reusable Kelia image-gen module (FLUX) — validated, not yet wired",Merged,2026-06-17T14:02:37Z,2026-06-17T14:10:21Z,https://github.com/originai-ch/koony/pull/148
+PR,originai-ch/koony,147,docs(audio): Kelia assets installed + Maria graceful audio degradation,Merged,2026-06-17T13:40:21Z,2026-06-17T13:40:51Z,https://github.com/originai-ch/koony/pull/147
+PR,originai-ch/koony,146,fix(persona): disable vocal_unique for Maria (audios are Kelia-only),Merged,2026-06-17T13:32:48Z,2026-06-17T13:33:52Z,https://github.com/originai-ch/koony/pull/146
+PR,originai-ch/koony,145,docs(contributing): lead onboarding with make setup && make test,Merged,2026-06-17T12:55:12Z,2026-06-17T12:56:06Z,https://github.com/originai-ch/koony/pull/145
+PR,originai-ch/koony,144,docs(ops): record instance-a persona catalog cleanup (leo/marco),Merged,2026-06-17T11:43:10Z,2026-06-17T11:52:53Z,https://github.com/originai-ch/koony/pull/144
+PR,originai-ch/koony,143,fix(mon): cadvisor healthcheck port (8081 not 8080) — #141,Merged,2026-06-17T10:26:32Z,2026-06-17T10:27:17Z,https://github.com/originai-ch/koony/pull/143
+PR,originai-ch/koony,142,"feat(obs): Langfuse coverage — relances, scenario delivery score, sampling, kind:vocal",Merged,2026-06-17T10:13:17Z,2026-06-17T10:13:20Z,https://github.com/originai-ch/koony/pull/142
+Issue,originai-ch/koony,141,ops: koony-mon-cadvisor unhealthy ~8 days (stale container metrics),Closed,2026-06-17T09:59:38Z,,https://github.com/originai-ch/koony/issues/141
+Issue,originai-ch/koony,140,obs(langfuse): trace-level sampling lever (TRACING_SAMPLE_RATE) + flush on shutdown,Closed,2026-06-17T09:59:35Z,,https://github.com/originai-ch/koony/issues/140
+Issue,originai-ch/koony,139,obs(langfuse): emit a scenario delivery score (delivered vs undeliverable),Closed,2026-06-17T09:59:33Z,,https://github.com/originai-ch/koony/issues/139
+Issue,originai-ch/koony,138,obs(langfuse): proactive relances/milestones are untraced — add coverage,Closed,2026-06-17T09:59:30Z,,https://github.com/originai-ch/koony/issues/138
+PR,originai-ch/koony,137,feat(engagement): vulgarity-driven intimacy drop (#83),Merged,2026-06-17T09:30:49Z,2026-06-17T09:32:34Z,https://github.com/originai-ch/koony/pull/137
+PR,originai-ch/koony,136,fix(scenarii): populate messages.scenario_id for scenario sends (#128),Merged,2026-06-17T09:02:14Z,2026-06-17T09:02:17Z,https://github.com/originai-ch/koony/pull/136
+PR,originai-ch/koony,135,fix(scenarii): don't false-report delivery on undeliverable scenario sends,Merged,2026-06-17T08:50:11Z,2026-06-17T08:50:14Z,https://github.com/originai-ch/koony/pull/135
+PR,originai-ch/koony,134,fix(infra): trigger-engine cron ticks instance a + c (not just a),Merged,2026-06-17T08:16:11Z,2026-06-17T08:16:14Z,https://github.com/originai-ch/koony/pull/134
+PR,originai-ch/koony,133,chore(deploy): enable scenarii on Sophia (instance c),Merged,2026-06-17T08:07:46Z,2026-06-17T08:07:48Z,https://github.com/originai-ch/koony/pull/133
+PR,originai-ch/koony,132,fix(infra-test): bump pydantic to a cp314-wheel build for the py3.14 rig,Merged,2026-06-17T07:56:53Z,2026-06-17T07:56:55Z,https://github.com/originai-ch/koony/pull/132
+PR,originai-ch/koony,131,fix(trigger): drop one-per-tick guard that broke scenario activation,Merged,2026-06-17T07:37:41Z,2026-06-17T07:38:00Z,https://github.com/originai-ch/koony/pull/131
+PR,originai-ch/koony,130,"fix(scenarii): over-firing (#125), duplicate relances (#126), missing catalogue on b/c (#127)",Merged,2026-06-16T16:08:39Z,2026-06-16T16:18:19Z,https://github.com/originai-ch/koony/pull/130
+Issue,originai-ch/koony,129,/messages/send reports delivery_status=sent (and charges) without delivering when no dispatcher is registered,Open,2026-06-16T16:07:13Z,,https://github.com/originai-ch/koony/issues/129
+Issue,originai-ch/koony,128,messages.scenario_id never populated for scenario-driven sends (attribution gap),Closed,2026-06-16T16:07:10Z,,https://github.com/originai-ch/koony/issues/128
+Issue,originai-ch/koony,127,"Relational scenarii (first-week, we-miss-you) missing on Maria/Sophia — never auto-fire",Closed,2026-06-16T16:07:06Z,,https://github.com/originai-ch/koony/issues/127
+Issue,originai-ch/koony,126,"doc04_relance: verbatim-duplicate relance sent to non-replying users (no anti-repeat, no back-off)",Closed,2026-06-16T14:42:17Z,,https://github.com/originai-ch/koony/issues/126
+Issue,originai-ch/koony,125,trigger_engine: mutually-exclusive scenarii (new_user + inactive) fire to same user in one tick,Closed,2026-06-16T14:42:16Z,,https://github.com/originai-ch/koony/issues/125
+PR,originai-ch/koony,124,feat(instances): Maria + Sophia — persona-layer ablation stacks on the Kelia host,Merged,2026-06-12T07:01:31Z,2026-06-12T07:31:02Z,https://github.com/originai-ch/koony/pull/124
+PR,originai-ch/koony,123,feat(ceo-docs-v1): implement W4 corpus + W1 levels + W2 persona + W3 level-injection + W5 proactive + W6 audio catalogue,Merged,2026-06-11T16:59:15Z,2026-06-12T07:30:21Z,https://github.com/originai-ch/koony/pull/123
+PR,originai-ch/koony,122,prep(ceo-docs-v1): CEO docs 01-07 + gap analysis & implementation plan,Merged,2026-06-11T16:38:40Z,2026-06-11T16:46:04Z,https://github.com/originai-ch/koony/pull/122
+PR,originai-ch/koony,121,docs(meetings): Kelia deep-dive technical meeting report (2026-06-11),Merged,2026-06-11T16:25:44Z,2026-06-11T16:28:01Z,https://github.com/originai-ch/koony/pull/121
+PR,originai-ch/koony,120,prep(meeting-2026-06-11): persona-v1 groundwork + test harnesses,Merged,2026-06-11T15:19:19Z,2026-06-11T16:44:21Z,https://github.com/originai-ch/koony/pull/120
+PR,originai-ch/koony,119,docs(guides): add mermaid diagrams to scenario-tags,Merged,2026-06-11T14:30:49Z,2026-06-11T14:31:24Z,https://github.com/originai-ch/koony/pull/119
+PR,originai-ch/koony,118,docs(guides): scenario-tags reference — disambiguate the 3 tag systems,Merged,2026-06-11T14:23:19Z,2026-06-11T14:25:56Z,https://github.com/originai-ch/koony/pull/118
+PR,originai-ch/koony,117,docs(meetings): meeting-tracking section + first Koony/Everstay report,Merged,2026-06-11T13:54:50Z,2026-06-11T13:56:18Z,https://github.com/originai-ch/koony/pull/117
+PR,originai-ch/koony,116,feat(embeddings): pluggable backend — Arctic Embed behind EMBED_BACKEND,Merged,2026-06-10T15:25:30Z,2026-06-10T15:48:29Z,https://github.com/originai-ch/koony/pull/116
+PR,originai-ch/koony,115,feat: Kelia humanness + architecture hardening (audit follow-up),Merged,2026-06-10T13:44:17Z,2026-06-10T15:48:09Z,https://github.com/originai-ch/koony/pull/115
+PR,originai-ch/koony,114,fix(safety): close the crisis-path duty-of-care holes + verified audit fixes,Merged,2026-06-10T12:59:15Z,2026-06-10T15:47:52Z,https://github.com/originai-ch/koony/pull/114
+Issue,originai-ch/koony,113,Bug: set_flag bumped last_message_at on every turn → scenario_back_after_24h (audio 23) never fired,Closed,2026-05-29T14:23:49Z,,https://github.com/originai-ch/koony/issues/113
+Issue,originai-ch/koony,112,"Compass: replies can copy the example verbatim — copy-guard was detect-only, now regenerates",Closed,2026-05-29T13:49:05Z,,https://github.com/originai-ch/koony/issues/112
+PR,originai-ch/koony,111,Session tail: ops/safety hardening (#101–#105 + pgvector + DR),Merged,2026-05-29T12:18:25Z,2026-05-29T12:18:35Z,https://github.com/originai-ch/koony/pull/111
+PR,originai-ch/koony,110,Feat/crisis llm layer2,Merged,2026-05-29T10:55:16Z,2026-05-29T10:55:47Z,https://github.com/originai-ch/koony/pull/110
+Issue,originai-ch/koony,109,"Canon-adherence scores systemically low (median 0.40, 52% ≤ 0.4) — audit the evaluator before tuning the persona",Closed,2026-05-29T10:46:26Z,,https://github.com/originai-ch/koony/issues/109
+Issue,originai-ch/koony,108,Vocal cap was a silent no-op: policy_profile not propagated to the runtime (FIXED),Closed,2026-05-29T10:11:19Z,,https://github.com/originai-ch/koony/issues/108
+PR,originai-ch/koony,107,Feat/crisis llm layer2,Merged,2026-05-29T09:43:54Z,2026-05-29T09:44:03Z,https://github.com/originai-ch/koony/pull/107
+Issue,originai-ch/koony,106,Safety/P0: token-cap silent-window suppresses crisis detection (capped user in crisis gets silence),Closed,2026-05-29T09:41:16Z,,https://github.com/originai-ch/koony/issues/106
+Issue,originai-ch/koony,105,"Observability: alert on compass-copy, token-cap, rate-limit, and Langfuse ingest failures",Closed,2026-05-29T08:13:43Z,,https://github.com/originai-ch/koony/issues/105
+Issue,originai-ch/koony,104,Deploy: no rollback on a failed/partial migration + no enforced CI gate,Closed,2026-05-29T08:13:42Z,,https://github.com/originai-ch/koony/issues/104
+Issue,originai-ch/koony,103,Ops/P0: Postgres has a 24h RPO on a single-box SPOF and an untested restore path,Closed,2026-05-29T08:13:40Z,,https://github.com/originai-ch/koony/issues/103
+Issue,originai-ch/koony,102,Tech debt: de-duplicate the abuse_detector mirror (+ resolve dead rate-limiter),Closed,2026-05-29T08:13:39Z,,https://github.com/originai-ch/koony/issues/102
+Issue,originai-ch/koony,101,Safety: jailbreak docstring claims base64/hex/ROT13 detection that isn't implemented,Closed,2026-05-29T08:13:38Z,,https://github.com/originai-ch/koony/issues/101
+Issue,originai-ch/koony,100,Safety: crisis classifier has no layer-2 — docstring promises a Bedrock Haiku classifier that doesn't exist,Open,2026-05-29T08:13:36Z,,https://github.com/originai-ch/koony/issues/100
+PR,originai-ch/koony,99,easyadmin: Scenario Compass corpus CRUD (657 examples),Merged,2026-05-28T19:05:15Z,2026-05-28T19:05:26Z,https://github.com/originai-ch/koony/pull/99
+PR,originai-ch/koony,98,safety: full French coverage across the detector stack,Merged,2026-05-28T14:11:59Z,2026-05-28T14:12:09Z,https://github.com/originai-ch/koony/pull/98
+PR,originai-ch/koony,97,safety: French jailbreak detection (fix layer-1 blind spot),Merged,2026-05-28T13:53:17Z,2026-05-28T13:53:26Z,https://github.com/originai-ch/koony/pull/97
+PR,originai-ch/koony,96,"docs: rigorous niveau-gate validation (500 cases, 0 violations)",Merged,2026-05-28T13:06:46Z,2026-05-28T13:06:50Z,https://github.com/originai-ch/koony/pull/96
+PR,originai-ch/koony,95,docs: knowledge graph for the Scenario Compass,Merged,2026-05-28T12:59:22Z,2026-05-28T12:59:30Z,https://github.com/originai-ch/koony/pull/95
+PR,originai-ch/koony,94,compass: prune 2 empty-user_text examples (657),Merged,2026-05-28T12:50:59Z,2026-05-28T12:51:06Z,https://github.com/originai-ch/koony/pull/94
+PR,originai-ch/koony,93,docs: Scenario Compass corpus map (mermaid) + validation,Merged,2026-05-28T12:34:30Z,2026-05-28T12:34:38Z,https://github.com/originai-ch/koony/pull/93
+PR,originai-ch/koony,92,age-gate-j0: in-character objective (fix proactive leak),Merged,2026-05-28T09:52:51Z,2026-05-28T09:52:58Z,https://github.com/originai-ch/koony/pull/92
+PR,originai-ch/koony,91,BO tracing: set IO via OTEL span attributes (fix 4.x no-op),Merged,2026-05-28T08:59:17Z,2026-05-28T08:59:25Z,https://github.com/originai-ch/koony/pull/91
+PR,originai-ch/koony,90,compass.retrieve trace: disable auto-capture so clean IO wins,Merged,2026-05-28T08:51:14Z,2026-05-28T08:51:21Z,https://github.com/originai-ch/koony/pull/90
+PR,originai-ch/koony,89,Scenario Compass: full Langfuse traceability of example selection,Merged,2026-05-28T08:40:18Z,2026-05-28T08:40:28Z,https://github.com/originai-ch/koony/pull/89
+PR,originai-ch/koony,88,instance-a: enable Scenario Compass live (flag on),Merged,2026-05-28T08:14:33Z,2026-05-28T08:14:45Z,https://github.com/originai-ch/koony/pull/88
+PR,originai-ch/koony,87,Scenario Compass — corpus + schema + retrieval + flag-gated runtime wiring (off by default),Merged,2026-05-28T07:05:39Z,2026-05-28T07:43:14Z,https://github.com/originai-ch/koony/pull/87
+Issue,originai-ch/koony,86,Observability polish: Langfuse safety-events widget + kind:vocal + opt-out detector,Open,2026-05-28T06:48:04Z,,https://github.com/originai-ch/koony/issues/86
+Issue,originai-ch/koony,85,Quick CEO decisions (Q1/Q5/Q6) + post-V1 catalogue flip runbook,Open,2026-05-28T06:48:03Z,,https://github.com/originai-ch/koony/issues/85
+Issue,originai-ch/koony,84,"CEO-editable canon forms (interdicts, embodiment, identity, limits, contradictions)",Open,2026-05-28T06:48:02Z,,https://github.com/originai-ch/koony/issues/84
+Issue,originai-ch/koony,83,Epic 3 — Engagement level: vulgarity-driven intimacy drop,Closed,2026-05-28T06:48:01Z,,https://github.com/originai-ch/koony/issues/83
+Issue,originai-ch/koony,82,Kelia — Implementation Status & Roadmap,Open,2026-05-28T06:47:27Z,,https://github.com/originai-ch/koony/issues/82
+Issue,originai-ch/koony,81,Consider turbovec for the memory vector index — revisit at scale,Open,2026-05-28T06:12:10Z,,https://github.com/originai-ch/koony/issues/81
+PR,originai-ch/koony,80,scenarii: NL like/forbid capture (2/2) — rebased clean onto main,Merged,2026-05-27T16:57:57Z,2026-05-27T16:58:09Z,https://github.com/originai-ch/koony/pull/80
+PR,originai-ch/koony,79,scenarii: NL like/forbid capture — re-target to main (fixes #78 stacked-merge gap),Closed without merge,2026-05-27T16:44:18Z,,https://github.com/originai-ch/koony/pull/79
+PR,originai-ch/koony,78,scenarii: natural-language like/forbid capture (2/2),Merged,2026-05-27T16:33:07Z,2026-05-27T16:40:27Z,https://github.com/originai-ch/koony/pull/78
+PR,originai-ch/koony,77,scenarii: user forbid gate + richer LLM context on proactive delivery (1/2),Merged,2026-05-27T16:25:44Z,2026-05-27T16:40:12Z,https://github.com/originai-ch/koony/pull/77
+PR,originai-ch/koony,76,scenarii: per-intimacy-level outcomes on the edit page,Merged,2026-05-27T15:34:37Z,2026-05-27T16:39:56Z,https://github.com/originai-ch/koony/pull/76
+PR,originai-ch/koony,75,docs: full accuracy audit — align all documentation with current code/infra,Merged,2026-05-27T14:13:39Z,2026-05-27T15:09:35Z,https://github.com/originai-ch/koony/pull/75
+Issue,originai-ch/koony,74,Incident 2026-05-27: test scenario fanned out to all allowlisted chats via trigger-engine tick,Closed,2026-05-27T13:32:11Z,,https://github.com/originai-ch/koony/issues/74
+PR,originai-ch/koony,73,docs: trigger-engine tick safety + Langfuse trace-query runbook,Closed without merge,2026-05-27T13:32:08Z,,https://github.com/originai-ch/koony/pull/73
+PR,originai-ch/koony,72,instance-a: fetch Langfuse public key from Secrets Manager (no key material in git),Merged,2026-05-27T12:38:41Z,2026-05-27T12:47:27Z,https://github.com/originai-ch/koony/pull/72
+Issue,originai-ch/koony,71,Root-owned bind-mount sources silently break non-root api writes (zvec + obsidian),Closed,2026-05-25T09:19:39Z,,https://github.com/originai-ch/koony/issues/71
+Issue,originai-ch/koony,70,"EasyAdmin audit triggers on orchestration tables (queue_items, user_queues, scenario_dispatches, conversation_messages)",Closed,2026-05-20T14:36:16Z,,https://github.com/originai-ch/koony/issues/70
+Issue,originai-ch/koony,69,CI lint: alembic CREATE TABLE must come with EasyAdmin entity + grants,Closed,2026-05-20T14:36:14Z,,https://github.com/originai-ch/koony/issues/69
+Issue,originai-ch/koony,68,EasyAdmin operator console — multi-phase build (Symfony 7 + Doctrine + EasyAdmin 4),Closed,2026-05-15T09:27:16Z,,https://github.com/originai-ch/koony/issues/68
+Issue,originai-ch/koony,67,Post-deploy health probe: alert when api unhealthy for >60s after deploy tag moves,Closed,2026-05-15T06:29:21Z,,https://github.com/originai-ch/koony/issues/67
+Issue,originai-ch/koony,66,Add make test-migrations: run alembic up/down against disposable PG with type-aware assertions,Closed,2026-05-15T06:29:19Z,,https://github.com/originai-ch/koony/issues/66
+Issue,originai-ch/koony,65,Incident: maria→kelia rename — migrate container crashlooped on JSONB-vs-text-array assumption,Closed,2026-05-15T06:28:52Z,,https://github.com/originai-ch/koony/issues/65
+PR,originai-ch/koony,64,docs: refresh — Langfuse server-side LLM-as-Judge + NeMo Guardrails now alive,Merged,2026-05-13T13:03:51Z,2026-05-13T13:03:54Z,https://github.com/originai-ch/koony/pull/64
+PR,originai-ch/koony,63,fix(runtime): mirror resolved OpenAI/Anthropic keys into os.environ,Merged,2026-05-13T12:57:37Z,2026-05-13T12:57:39Z,https://github.com/originai-ch/koony/pull/63
+PR,originai-ch/koony,62,fix(runtime): install langchain-openai so NeMo Guardrails can boot,Merged,2026-05-13T12:54:05Z,2026-05-13T12:54:08Z,https://github.com/originai-ch/koony/pull/62
+PR,originai-ch/koony,61,feat(runtime): set trace.input/output explicitly so LLM-as-Judge has something to judge,Merged,2026-05-13T12:46:08Z,2026-05-13T12:46:11Z,https://github.com/originai-ch/koony/pull/61
+PR,originai-ch/koony,60,"docs(turn-flow): zvec, not pgvector (ADR-0005 was missed)",Merged,2026-05-13T12:23:56Z,2026-05-13T12:23:59Z,https://github.com/originai-ch/koony/pull/60
+PR,originai-ch/koony,59,docs: full turn-flow walkthrough (docs/turn-flow.md),Merged,2026-05-13T12:21:19Z,2026-05-13T12:21:57Z,https://github.com/originai-ch/koony/pull/59
+PR,originai-ch/koony,58,"docs(architecture): refresh — Langfuse self-hosting, S3-not-MinIO, Kelia rename",Merged,2026-05-13T12:11:52Z,2026-05-13T12:12:43Z,https://github.com/originai-ch/koony/pull/58
+PR,originai-ch/koony,57,"chore(langfuse): drop MinIO, use real AWS S3 for trace-payload storage",Merged,2026-05-13T11:54:15Z,2026-05-13T11:57:07Z,https://github.com/originai-ch/koony/pull/57
+PR,originai-ch/koony,56,"SECURITY: stop tracing.observe from leaking Settings (OpenAI key, TG token, OpenClaw shared secret) into trace input",Merged,2026-05-13T05:06:23Z,2026-05-13T05:06:35Z,https://github.com/originai-ch/koony/pull/56
+PR,originai-ch/koony,55,fix: vocal scenarios for zero-credit assets + tracing.span body propagation,Merged,2026-05-12T11:55:54Z,2026-05-12T12:00:35Z,https://github.com/originai-ch/koony/pull/55
+PR,originai-ch/koony,54,"feat(runtime): per-stage spans, safety scores + LLM-as-judge for Langfuse",Merged,2026-05-12T09:27:52Z,2026-05-12T09:30:36Z,https://github.com/originai-ch/koony/pull/54
+PR,originai-ch/koony,53,feat(langfuse): wire AWS SES SMTP for invitation emails,Merged,2026-05-12T09:27:00Z,2026-05-12T09:30:21Z,https://github.com/originai-ch/koony/pull/53
+PR,originai-ch/koony,52,fix(runtime): resolve LANGFUSE_SECRET_KEY from SM + use OTEL attrs for trace attribution,Merged,2026-05-12T08:29:57Z,2026-05-12T08:32:10Z,https://github.com/originai-ch/koony/pull/52
+PR,originai-ch/koony,51,feat(runtime): per-user LangFuse trace attribution,Merged,2026-05-12T07:46:03Z,2026-05-12T07:47:28Z,https://github.com/originai-ch/koony/pull/51
+PR,originai-ch/koony,50,feat(instance-a): wire LangFuse self-hosted tracing,Merged,2026-05-12T06:53:38Z,2026-05-12T07:00:55Z,https://github.com/originai-ch/koony/pull/50
+PR,originai-ch/koony,49,fix(langfuse): embedded ClickHouse Keeper for single-node v3 deploy,Merged,2026-05-12T06:45:13Z,2026-05-12T07:00:27Z,https://github.com/originai-ch/koony/pull/49
+PR,originai-ch/koony,48,docs(architecture): persona system v2 — biased generalist model,Merged,2026-05-11T14:42:59Z,2026-05-12T06:54:52Z,https://github.com/originai-ch/koony/pull/48
+PR,originai-ch/koony,47,"docs: full Kelia backlog stories (18 epics, derived from CEO canon)",Merged,2026-05-11T13:33:08Z,2026-05-12T06:54:11Z,https://github.com/originai-ch/koony/pull/47
+PR,originai-ch/koony,46,"feat: enforce CEO May-11 rules — Telegram-V1 single-vocal cap, quiet hours, last_message_origin",Merged,2026-05-11T09:47:43Z,2026-05-11T13:29:04Z,https://github.com/originai-ch/koony/pull/46
+PR,originai-ch/koony,45,feat(persona): rebrand Maria → Kelia + ingest 29 CEO vocals (Phase 1),Merged,2026-05-11T06:51:22Z,2026-05-11T07:31:30Z,https://github.com/originai-ch/koony/pull/45
+PR,originai-ch/koony,44,feat(runtime): voice-note input via Whisper (auto language detection),Merged,2026-05-09T12:53:20Z,2026-05-09T12:54:20Z,https://github.com/originai-ch/koony/pull/44
+PR,originai-ch/koony,43,chore(lint): ruff autofix — 10 leftover findings post PR-C1/PR-D,Merged,2026-05-08T19:50:16Z,2026-05-09T12:50:46Z,https://github.com/originai-ch/koony/pull/43
+PR,originai-ch/koony,42,Age gate + RGPD addendum (PR-D),Merged,2026-05-08T19:17:16Z,2026-05-08T19:36:20Z,https://github.com/originai-ch/koony/pull/42
+PR,originai-ch/koony,41,Persona snapshots + rollback (PR-C1),Merged,2026-05-08T19:16:27Z,2026-05-08T19:29:25Z,https://github.com/originai-ch/koony/pull/41
+PR,originai-ch/koony,40,feat(runtime+dashboard): close token_usage loop · render trust on user page,Merged,2026-05-08T13:43:50Z,2026-05-08T19:29:09Z,https://github.com/originai-ch/koony/pull/40
+PR,originai-ch/koony,39,fix(deploy): TG_ALLOWLIST persists across --rebuild via AWS SM,Merged,2026-05-08T10:43:11Z,2026-05-08T11:11:26Z,https://github.com/originai-ch/koony/pull/39
+PR,originai-ch/koony,38,feat(dashboard): tabs CEO — Tests / Mémoire / LLM monitoring (V1),Merged,2026-05-08T09:39:40Z,2026-05-08T11:11:10Z,https://github.com/originai-ch/koony/pull/38
+PR,originai-ch/koony,37,"feat(ci): CEO report secrets via OIDC, drop duplicates from GH",Merged,2026-05-08T08:55:49Z,2026-05-08T11:10:54Z,https://github.com/originai-ch/koony/pull/37
+PR,originai-ch/koony,36,feat(dashboard): bouton « Lancer un nouveau rapport » sur /dashboard/ceo-report,Merged,2026-05-08T07:46:42Z,2026-05-08T07:47:46Z,https://github.com/originai-ch/koony/pull/36
+PR,originai-ch/koony,35,fix(dashboard): scenarii 500 + iframe blocked on ceo-report,Merged,2026-05-08T07:42:14Z,2026-05-08T07:47:29Z,https://github.com/originai-ch/koony/pull/35
+PR,originai-ch/koony,34,feat(eval): rapport CEO accessible sur le dashboard (option 3),Merged,2026-05-08T07:02:45Z,2026-05-08T07:08:44Z,https://github.com/originai-ch/koony/pull/34
+PR,originai-ch/koony,33,feat(eval): rapport CEO en français,Merged,2026-05-07T20:35:46Z,2026-05-08T07:04:51Z,https://github.com/originai-ch/koony/pull/33
+PR,originai-ch/koony,32,feat(eval): CEO weekly report — one-click smoke pack,Merged,2026-05-07T19:49:47Z,2026-05-07T20:30:36Z,https://github.com/originai-ch/koony/pull/32
+PR,originai-ch/koony,31,feat(deploy): GitOps-lite — host-pull deploy via systemd timer,Merged,2026-05-07T19:36:46Z,2026-05-07T20:30:11Z,https://github.com/originai-ch/koony/pull/31
+PR,originai-ch/koony,30,feat(deploy): SSM Session Manager proxy for deploy-to-host.sh,Merged,2026-05-07T19:32:04Z,2026-05-07T20:29:57Z,https://github.com/originai-ch/koony/pull/30
+PR,originai-ch/koony,29,feat(memory): monthly consolidation cron — merge duplicate memories,Merged,2026-05-07T14:41:11Z,2026-05-07T20:29:42Z,https://github.com/originai-ch/koony/pull/29
+PR,originai-ch/koony,28,feat(retention): nightly retention pass for traces + tagger queue,Merged,2026-05-07T14:19:59Z,2026-05-07T14:36:43Z,https://github.com/originai-ch/koony/pull/28
+PR,originai-ch/koony,27,feat(memory): wire preference_service.detect_from_text into extract path,Merged,2026-05-07T13:26:53Z,2026-05-07T14:36:25Z,https://github.com/originai-ch/koony/pull/27
+PR,originai-ch/koony,26,feat(eval): replace drift_eval.py with openevals + agentevals,Merged,2026-05-07T13:15:25Z,2026-05-07T13:20:48Z,https://github.com/originai-ch/koony/pull/26
+PR,originai-ch/koony,25,"feat(dashboard): pillar 7 — operational pages for scenarii, prefs, media",Merged,2026-05-07T13:05:42Z,2026-05-07T13:08:31Z,https://github.com/originai-ch/koony/pull/25
+PR,originai-ch/koony,24,feat(infra): PR B — LangFuse v3 self-hosted on a separate EC2,Merged,2026-05-07T12:40:17Z,2026-05-07T12:46:59Z,https://github.com/originai-ch/koony/pull/24
+PR,originai-ch/koony,23,feat(media): pillar 6 — local-tagger queue + worker + admin endpoints,Merged,2026-05-07T12:33:53Z,2026-05-07T12:46:42Z,https://github.com/originai-ch/koony/pull/23
+PR,originai-ch/koony,22,docs(operations): pillar 8 — email connector isolation rules,Merged,2026-05-07T12:27:56Z,2026-05-07T12:44:31Z,https://github.com/originai-ch/koony/pull/22
+PR,originai-ch/koony,21,feat(tracing): LangFuse self-hosted instrumentation (PR A),Merged,2026-05-07T12:16:26Z,2026-05-07T12:44:16Z,https://github.com/originai-ch/koony/pull/21
+PR,originai-ch/koony,20,feat(media): pillar 5 — tag vocabulary + intake metadata + admin tag editor,Merged,2026-05-07T11:26:41Z,2026-05-07T11:35:57Z,https://github.com/originai-ch/koony/pull/20
+PR,originai-ch/koony,19,docs: LangChain ecosystem evaluation — adopt/defer/skip per tool,Merged,2026-05-07T11:18:27Z,2026-05-07T11:35:18Z,https://github.com/originai-ch/koony/pull/19
+PR,originai-ch/koony,18,docs(memory): pillar 3 audit — 2026-05,Merged,2026-05-07T10:39:03Z,2026-05-07T11:35:00Z,https://github.com/originai-ch/koony/pull/18
+PR,originai-ch/koony,17,feat(scenario-trace): pillar 4 — scenario_execution_traces + admin endpoint,Merged,2026-05-07T09:37:16Z,2026-05-07T11:33:47Z,https://github.com/originai-ch/koony/pull/17
+PR,originai-ch/koony,16,feat(prefs): pillar 2 — user media preferences + send-side gate,Merged,2026-05-07T09:33:54Z,2026-05-07T11:33:21Z,https://github.com/originai-ch/koony/pull/16
+PR,originai-ch/koony,15,feat(media-timing): pillar 1 — timing_service + media_events,Merged,2026-05-07T09:29:39Z,2026-05-07T11:33:00Z,https://github.com/originai-ch/koony/pull/15
+PR,originai-ch/koony,14,"docs(memory/v2-projections): refresh ""See also"" to v2 + ADR-0005",Merged,2026-05-07T09:08:49Z,2026-05-07T09:12:30Z,https://github.com/originai-ch/koony/pull/14
+PR,originai-ch/koony,13,docs(README): correct LLM-backend snippet — secrets via AWS SM,Merged,2026-05-07T07:54:00Z,2026-05-07T08:23:38Z,https://github.com/originai-ch/koony/pull/13
+PR,originai-ch/koony,12,feat(memory): explicit-type bonus + lower DURABLE threshold,Merged,2026-05-07T07:49:03Z,2026-05-07T08:23:23Z,https://github.com/originai-ch/koony/pull/12
+PR,originai-ch/koony,11,"deploy(zvec): Python 3.14, latest apt, secrets unwrap, zvec.open + filter DSL",Merged,2026-05-07T07:22:00Z,2026-05-07T07:40:59Z,https://github.com/originai-ch/koony/pull/11
+PR,originai-ch/koony,10,"refactor(memory): Obsidian = canonical, zvec replaces pgvector (ADR-0005)",Merged,2026-05-07T06:23:53Z,2026-05-07T07:11:38Z,https://github.com/originai-ch/koony/pull/10
+PR,originai-ch/koony,9,docs: hierarchical reorg + delete stale + 6 mermaid in memory/overview.md,Merged,2026-05-06T20:34:19Z,2026-05-06T20:40:58Z,https://github.com/originai-ch/koony/pull/9
+PR,originai-ch/koony,8,docs: 17 mermaid diagrams across 13 docs (full coverage push),Merged,2026-05-06T20:20:10Z,2026-05-06T20:20:45Z,https://github.com/originai-ch/koony/pull/8
+PR,originai-ch/koony,7,docs(memory-gate): reconcile with v1+v2 reality,Merged,2026-05-06T20:04:22Z,2026-05-06T20:04:42Z,https://github.com/originai-ch/koony/pull/7
+PR,originai-ch/koony,6,Alpha milestone: Phases A-E + Memory Gate v2 + security hardening + ops,Merged,2026-05-06T19:54:50Z,2026-05-06T19:57:03Z,https://github.com/originai-ch/koony/pull/6
+PR,originai-ch/koony,5,Docs/mermaid coverage,Merged,2026-05-06T19:08:44Z,2026-05-06T19:08:54Z,https://github.com/originai-ch/koony/pull/5
+PR,originai-ch/koony,4,Docs/mermaid coverage,Merged,2026-05-06T08:43:50Z,2026-05-06T08:43:58Z,https://github.com/originai-ch/koony/pull/4
+PR,originai-ch/koony,3,Docs/mermaid coverage,Merged,2026-05-05T15:08:22Z,2026-05-05T15:08:30Z,https://github.com/originai-ch/koony/pull/3
+PR,originai-ch/koony,2,Docs/mermaid coverage,Merged,2026-05-05T13:43:41Z,2026-05-05T13:43:50Z,https://github.com/originai-ch/koony/pull/2
+PR,originai-ch/koony,1,docs: full Mermaid coverage for multi-instance + runtime + LLM backends,Merged,2026-05-05T06:51:06Z,2026-05-05T06:54:56Z,https://github.com/originai-ch/koony/pull/1
+Issue,NVIDIA/NemoClaw,2291,0.0.35 OpenShell compat: supervisor↔gateway wire change breaks existing NemoClaw sandboxes on cluster upgrade,Closed,2026-04-22T17:49:05Z,,https://github.com/NVIDIA/NemoClaw/issues/2291
 PR,openclaw/openclaw,59007,fix(net): skip DNS pinning before trusted env proxy dispatch,Merged,2026-04-01T12:47:21Z,2026-04-08T04:41:58Z,https://github.com/openclaw/openclaw/pull/59007
+Issue,openclaw/openclaw,59005,[Bug]: trusted env-proxy web_search and web_fetch still fail with EAI_AGAIN in v2026.3.31,Closed,2026-04-01T12:45:11Z,,https://github.com/openclaw/openclaw/issues/59005
+Issue,NVIDIA/NemoClaw,1252,Track removal of downstream OpenClaw trusted env-proxy DNS workaround,Closed,2026-04-01T12:45:11Z,,https://github.com/NVIDIA/NemoClaw/issues/1252
 PR,NVIDIA/NemoClaw,1238,security: block likely secrets from persistent memory writes,Closed without merge,2026-04-01T07:42:47Z,,https://github.com/NVIDIA/NemoClaw/pull/1238
-PR,NVIDIA/OpenShell,621,fix(sandbox): redact sensitive structured log values,Closed without merge,2026-03-26T07:47:53Z,,https://github.com/NVIDIA/OpenShell/pull/621
+Issue,NVIDIA/NemoClaw,1234,feat: add daily-to-curated memory distillation,Closed,2026-04-01T07:12:22Z,,https://github.com/NVIDIA/NemoClaw/issues/1234
+Issue,NVIDIA/NemoClaw,1233,security: block secret writes into persistent workspace memory,Closed,2026-04-01T07:12:21Z,,https://github.com/NVIDIA/NemoClaw/issues/1233
+Issue,NVIDIA/NemoClaw,1232,feat: add typed memory index and topic files for workspace memory,Closed,2026-04-01T07:12:20Z,,https://github.com/NVIDIA/NemoClaw/issues/1232
+Issue,NVIDIA/NemoClaw,1231,epic: structured memory and secret-safe persistence,Closed,2026-04-01T07:12:18Z,,https://github.com/NVIDIA/NemoClaw/issues/1231
+PR,ai-openshell/openshell,621,fix(sandbox): redact sensitive structured log values,Closed without merge,2026-03-26T07:47:53Z,,https://github.com/ai-openshell/openshell/pull/621
 PR,NVIDIA/NemoClaw,885,"docs: add known issues, hardware details, and NIM warnings to spark-install guide",Merged,2026-03-25T14:07:26Z,2026-03-26T00:08:49Z,https://github.com/NVIDIA/NemoClaw/pull/885
-PR,NVIDIA/OpenShell,575,fix(router): use max_completion_tokens for OpenAI GPT-5+ validation,Merged,2026-03-24T20:57:17Z,2026-03-25T23:20:30Z,https://github.com/NVIDIA/OpenShell/pull/575
-PR,NVIDIA/OpenShell,574,fix(server): use ALPN-negotiated protocol for TLS connections,Closed without merge,2026-03-24T20:56:47Z,,https://github.com/NVIDIA/OpenShell/pull/574
-PR,NVIDIA/OpenShell,573,fix(sandbox): track PTY state per SSH channel to fix terminal resize,Closed without merge,2026-03-24T20:56:21Z,,https://github.com/NVIDIA/OpenShell/pull/573
+Issue,NVIDIA/NemoClaw,877,"Dockerfile: gosu binary hardcoded to amd64, breaks DGX Spark (arm64)",Closed,2026-03-25T08:12:00Z,,https://github.com/NVIDIA/NemoClaw/issues/877
+Issue,ai-openshell/openshell,597,sec(deploy): apply Pod Security Standards to sandbox namespace,Closed,2026-03-24T21:14:04Z,,https://github.com/ai-openshell/openshell/issues/597
+Issue,ai-openshell/openshell,596,sec(server): explicitly pin TLS protocol versions for defence in depth,Closed,2026-03-24T21:13:59Z,,https://github.com/ai-openshell/openshell/issues/596
+Issue,ai-openshell/openshell,595,sec(sandbox): log push may leak sensitive structured fields to gateway,Closed,2026-03-24T21:13:47Z,,https://github.com/ai-openshell/openshell/issues/595
+Issue,ai-openshell/openshell,594,sec(server): validate environment key names for control characters in exec requests,Closed,2026-03-24T21:13:40Z,,https://github.com/ai-openshell/openshell/issues/594
+Issue,ai-openshell/openshell,593,sec(sandbox): upgrade Landlock ABI from V2 to highest available,Closed,2026-03-24T21:13:36Z,,https://github.com/ai-openshell/openshell/issues/593
+Issue,ai-openshell/openshell,592,sec(sandbox): missing 0.0.0.0 (unspecified address) check in SSRF protection,Closed,2026-03-24T21:13:33Z,,https://github.com/ai-openshell/openshell/issues/592
+Issue,ai-openshell/openshell,590,sec(install): checksum verification silently skipped when sha256sum unavailable,Closed,2026-03-24T21:13:18Z,,https://github.com/ai-openshell/openshell/issues/590
+Issue,ai-openshell/openshell,589,sec(ci): add cargo-deny for dependency vulnerability scanning,Closed,2026-03-24T21:13:11Z,,https://github.com/ai-openshell/openshell/issues/589
+Issue,ai-openshell/openshell,588,sec(cli): shell_escape missing null byte and newline rejection,Closed,2026-03-24T21:12:58Z,,https://github.com/ai-openshell/openshell/issues/588
+Issue,ai-openshell/openshell,587,sec(bootstrap): PKI certificates never expire (validity 1975–4096),Closed,2026-03-24T21:12:49Z,,https://github.com/ai-openshell/openshell/issues/587
+Issue,ai-openshell/openshell,586,sec(sandbox): graceful degradation to no network namespace isolation,Closed,2026-03-24T21:12:44Z,,https://github.com/ai-openshell/openshell/issues/586
+Issue,ai-openshell/openshell,585,sec(sandbox): seccomp bypassed entirely when NetworkMode::Allow,Closed,2026-03-24T21:12:32Z,,https://github.com/ai-openshell/openshell/issues/585
+Issue,ai-openshell/openshell,584,sec(sandbox): BestEffort Landlock silently degrades to no filesystem sandbox,Closed,2026-03-24T21:12:25Z,,https://github.com/ai-openshell/openshell/issues/584
+Issue,ai-openshell/openshell,583,sec(router): deprecate plaintext api_key field in route config YAML,Closed,2026-03-24T21:12:17Z,,https://github.com/ai-openshell/openshell/issues/583
+Issue,ai-openshell/openshell,582,sec(server): credentials exposed over gRPC when --no-auth mode is active,Closed,2026-03-24T21:12:04Z,,https://github.com/ai-openshell/openshell/issues/582
+Issue,ai-openshell/openshell,581,sec(server): provider credentials stored unencrypted at rest in SQLite,Closed,2026-03-24T21:11:59Z,,https://github.com/ai-openshell/openshell/issues/581
+Issue,ai-openshell/openshell,580,sec(sandbox): non-constant-time HMAC comparison in SSH handshake,Closed,2026-03-24T21:11:51Z,,https://github.com/ai-openshell/openshell/issues/580
+Issue,ai-openshell/openshell,579,sec(sandbox): reduce SYS_ADMIN and SYS_PTRACE capabilities on sandbox pods,Closed,2026-03-24T21:11:37Z,,https://github.com/ai-openshell/openshell/issues/579
+Issue,ai-openshell/openshell,578,"sec(sandbox): seccomp filter allows dangerous syscalls (ptrace, mount, unshare, bpf)",Closed,2026-03-24T21:11:22Z,,https://github.com/ai-openshell/openshell/issues/578
+Issue,ai-openshell/openshell,577,sec(server): no gRPC auth middleware when allow_unauthenticated is enabled,Closed,2026-03-24T21:11:02Z,,https://github.com/ai-openshell/openshell/issues/577
+Issue,ai-openshell/openshell,576,sec(server): unauthenticated WebSocket tunnel bypasses mTLS,Closed,2026-03-24T21:10:45Z,,https://github.com/ai-openshell/openshell/issues/576
+PR,ai-openshell/openshell,575,fix(router): use max_completion_tokens for OpenAI GPT-5+ validation,Merged,2026-03-24T20:57:17Z,2026-03-25T23:20:30Z,https://github.com/ai-openshell/openshell/pull/575
+PR,ai-openshell/openshell,574,fix(server): use ALPN-negotiated protocol for TLS connections,Closed without merge,2026-03-24T20:56:47Z,,https://github.com/ai-openshell/openshell/pull/574
+PR,ai-openshell/openshell,573,fix(sandbox): track PTY state per SSH channel to fix terminal resize,Closed without merge,2026-03-24T20:56:21Z,,https://github.com/ai-openshell/openshell/pull/573
 PR,NVIDIA/NemoClaw,811,fix: add fork bomb protection via process limits,Closed without merge,2026-03-24T13:17:56Z,,https://github.com/NVIDIA/NemoClaw/pull/811
 PR,NVIDIA/NemoClaw,810,"fix: remove gcc and netcat from sandbox image (#807, #808)",Closed without merge,2026-03-24T13:17:12Z,,https://github.com/NVIDIA/NemoClaw/pull/810
+Issue,NVIDIA/NemoClaw,809,[SECURITY] No process limit (ulimit -u unlimited) — fork bomb unprotected,Closed,2026-03-24T13:07:53Z,,https://github.com/NVIDIA/NemoClaw/issues/809
+Issue,NVIDIA/NemoClaw,808,[SECURITY] netcat (nc) available in sandbox image,Closed,2026-03-24T13:07:51Z,,https://github.com/NVIDIA/NemoClaw/issues/808
+Issue,NVIDIA/NemoClaw,807,[SECURITY] gcc available in sandbox image — unnecessary attack surface,Closed,2026-03-24T13:07:33Z,,https://github.com/NVIDIA/NemoClaw/issues/807
 PR,NVIDIA/NemoClaw,791,test: systematic DI refactoring and branch coverage expansion to 92%,Closed without merge,2026-03-24T08:19:10Z,,https://github.com/NVIDIA/NemoClaw/pull/791
 PR,NVIDIA/NemoClaw,790,"feat: --json output, per-command --help, model command, scoped help (#753, #757, #759, #754)",Closed without merge,2026-03-24T08:19:06Z,,https://github.com/NVIDIA/NemoClaw/pull/790
 PR,NVIDIA/NemoClaw,789,"fix: inference route retry, model-aware reasoning and maxTokens (#714, #736)",Closed without merge,2026-03-24T08:19:03Z,,https://github.com/NVIDIA/NemoClaw/pull/789
@@ -38,7 +304,16 @@ PR,NVIDIA/NemoClaw,779,fix: resolve 3 failing tests in installer and uninstall s
 PR,NVIDIA/NemoClaw,778,fix: resolve 3 failing tests in installer and uninstall scripts,Closed without merge,2026-03-24T08:14:56Z,,https://github.com/NVIDIA/NemoClaw/pull/778
 PR,NVIDIA/NemoClaw,775,"feat: comprehensive quality, security & test coverage improvements",Closed without merge,2026-03-24T07:42:04Z,,https://github.com/NVIDIA/NemoClaw/pull/775
 PR,NVIDIA/NemoClaw,740,"Dockerfile: bump OpenClaw to 2026.3.22, widen CORS and trusted proxies",Closed without merge,2026-03-23T21:55:01Z,,https://github.com/NVIDIA/NemoClaw/pull/740
+Issue,NVIDIA/NemoClaw,739,"Dockerfile: pinned OpenClaw version, restrictive allowedOrigins, no way to update in sandbox",Closed,2026-03-23T21:53:31Z,,https://github.com/NVIDIA/NemoClaw/issues/739
+Issue,NVIDIA/NemoClaw,738,setup-spark does not build sandbox image; confusing onboard flow,Closed,2026-03-23T21:53:21Z,,https://github.com/NVIDIA/NemoClaw/issues/738
+Issue,NVIDIA/NemoClaw,737,Installer: placeholder npm package clobbers real NemoClaw installation,Closed,2026-03-23T21:53:15Z,,https://github.com/NVIDIA/NemoClaw/issues/737
+Issue,NVIDIA/NemoClaw,488,Sandbox egress proxy blocks GitHub access for OpenClaw agent despite policy allowing it,Closed,2026-03-20T13:36:28Z,,https://github.com/NVIDIA/NemoClaw/issues/488
+Issue,openclaw/openclaw,49950,"Gateway resets controlUi.allowedOrigins on every config reload, blocking external dashboards",Closed,2026-03-18T17:52:57Z,,https://github.com/openclaw/openclaw/issues/49950
+Issue,builderz-labs/mission-control,449,Cannot connect to OpenClaw gateway inside NemoClaw sandbox — origin mismatch,Closed,2026-03-18T17:49:17Z,,https://github.com/builderz-labs/mission-control/issues/449
+Issue,NVIDIA/NemoClaw,328,Mission Control cannot connect to OpenClaw gateway inside NemoClaw sandbox,Closed,2026-03-18T17:22:44Z,,https://github.com/NVIDIA/NemoClaw/issues/328
+Issue,NVIDIA/NemoClaw,311,OpenClaw gateway inside sandbox requires manual start after every reboot,Closed,2026-03-18T13:28:13Z,,https://github.com/NVIDIA/NemoClaw/issues/311
 PR,NVIDIA/NemoClaw,310,feat: auto-start OpenClaw gateway and port forwarding in nemoclaw start,Closed without merge,2026-03-18T13:26:19Z,,https://github.com/NVIDIA/NemoClaw/pull/310
+Issue,NVIDIA/NemoClaw,307,Sandbox egress proxy blocks direct NVIDIA API access despite network policy allowing it,Closed,2026-03-18T12:35:40Z,,https://github.com/NVIDIA/NemoClaw/issues/307
 PR,NVIDIA/NemoClaw,304,docs: update spark-install guide with real-world DGX Spark findings,Closed without merge,2026-03-18T11:25:24Z,,https://github.com/NVIDIA/NemoClaw/pull/304
 PR,NVIDIA/NemoClaw,303,security: use StrictHostKeyChecking=accept-new instead of no,Closed without merge,2026-03-18T11:25:05Z,,https://github.com/NVIDIA/NemoClaw/pull/303
 PR,apple/containerization,587,Fix DiffID computation to use uncompressed layer digest,Closed without merge,2026-03-17T09:07:20Z,,https://github.com/apple/containerization/pull/587
@@ -48,6 +323,7 @@ PR,NVIDIA-NeMo/Guardrails,1732,Tier 1 performance optimisations,Closed without m
 PR,NVIDIA-NeMo/Guardrails,1731,Implement P1/P2 performance optimisations,Closed without merge,2026-03-15T20:03:44Z,,https://github.com/NVIDIA-NeMo/Guardrails/pull/1731
 PR,NVIDIA-NeMo/Guardrails,1727,"feat: Python 3.14 compatibility, performance optimisations, and benchmark suite",Closed without merge,2026-03-13T08:11:45Z,,https://github.com/NVIDIA-NeMo/Guardrails/pull/1727
 PR,NVIDIA-NeMo/Guardrails,1721,feat: Python 3.14 support — langchain PEP 649 compatibility,Closed without merge,2026-03-12T06:08:24Z,,https://github.com/NVIDIA-NeMo/Guardrails/pull/1721
+Issue,NVIDIA-NeMo/Guardrails,1720,Python 3.14 support: langchain Chain.dict() shadows builtin under PEP 649,Open,2026-03-12T06:04:02Z,,https://github.com/NVIDIA-NeMo/Guardrails/issues/1720
 PR,NVIDIA-NeMo/Guardrails,1718,feat: add Python 3.13 support with optional annoy dependency,Closed without merge,2026-03-11T21:34:48Z,,https://github.com/NVIDIA-NeMo/Guardrails/pull/1718
 PR,NVIDIA/warp,1282,Fix augmented assignment double-evaluation of RHS expressions,Closed without merge,2026-03-10T21:06:50Z,,https://github.com/NVIDIA/warp/pull/1282
 PR,NVIDIA/warp,1281,Fix HashGrid truncation error with negative coordinates,Closed without merge,2026-03-10T20:34:13Z,,https://github.com/NVIDIA/warp/pull/1281
@@ -70,6 +346,10 @@ PR,NVIDIA/warp,1276,Validate default_ptx_arch against NVRTC supported architectu
 PR,triton-inference-server/server,8688,feat: allow override of SageMaker single-model repository path,Closed without merge,2026-03-08T21:09:46Z,,https://github.com/triton-inference-server/server/pull/8688
 PR,kai-scheduler/KAI-Scheduler,1161,fix(admission): remove nvidia as default gpuPodRuntimeClassName,Closed without merge,2026-03-08T20:51:50Z,,https://github.com/kai-scheduler/KAI-Scheduler/pull/1161
 PR,pytorch/pytorch,175861,[CI][CUDA13] Enable FBGEMM for CUDA 13 builds,Closed without merge,2026-02-26T14:58:24Z,,https://github.com/pytorch/pytorch/pull/175861
+Issue,alibaba/zvec,180,Proposal: Python GPU-accelerated indexing with Collection API integration,Closed,2026-02-26T08:05:22Z,,https://github.com/alibaba/zvec/issues/180
+Issue,alibaba/zvec,179,Proposal: GPU buffer loader for IndexProvider integration,Closed,2026-02-26T08:05:01Z,,https://github.com/alibaba/zvec/issues/179
+Issue,alibaba/zvec,178,Proposal: C++ header-only Product Quantization and SVD Procrustes OPQ,Closed,2026-02-26T08:04:50Z,,https://github.com/alibaba/zvec/issues/178
+Issue,alibaba/zvec,177,Proposal: simdgroup-optimized Metal compute kernels,Closed,2026-02-26T08:04:35Z,,https://github.com/alibaba/zvec/issues/177
 PR,alibaba/zvec,176,feat: GPU-accelerated indexing with Collection API integration,Closed without merge,2026-02-25T18:02:13Z,,https://github.com/alibaba/zvec/pull/176
 PR,alibaba/zvec,175,feat: add GPU buffer loader for IndexProvider integration,Closed without merge,2026-02-25T15:48:30Z,,https://github.com/alibaba/zvec/pull/175
 PR,alibaba/zvec,174,feat: add RocksDB vector storage for GPU pipeline,Closed without merge,2026-02-25T15:38:11Z,,https://github.com/alibaba/zvec/pull/174
@@ -86,6 +366,7 @@ PR,gravitational/teleport,63994,fix(tctl): accept human duration strings for aut
 PR,zenml-io/zenml,4508,fix: resolve string annotations from `from __future__ import annotations`,Closed without merge,2026-02-19T18:42:35Z,,https://github.com/zenml-io/zenml/pull/4508
 PR,mlflow/mlflow,20999,Fix: make secrets migration idempotent to recover from partial DDL auto-commit (#19943),Closed without merge,2026-02-19T18:40:39Z,,https://github.com/mlflow/mlflow/pull/20999
 PR,openclaw/openclaw,21148,fix(gateway): add request-aware pairing recovery hints and docs,Closed without merge,2026-02-19T18:23:42Z,,https://github.com/openclaw/openclaw/pull/21148
+Issue,openclaw/openclaw,21146,Gateway pairing-required loops need requestId-aware recovery hints,Closed,2026-02-19T18:23:04Z,,https://github.com/openclaw/openclaw/issues/21146
 PR,hashicorp/terraform,38196,docs: fix broken Markdown link in debugging guide,Closed without merge,2026-02-19T15:12:44Z,,https://github.com/hashicorp/terraform/pull/38196
 PR,etcd-io/etcd,21331,docs: mark Kubernetes etcd image build step as deprecated,Closed without merge,2026-02-19T14:40:05Z,,https://github.com/etcd-io/etcd/pull/21331
 PR,openclaw/openclaw,20991,fix(sandbox): fall back to gateway UID:GID when no user is configured (#20979),Closed without merge,2026-02-19T14:39:22Z,,https://github.com/openclaw/openclaw/pull/20991
@@ -168,74 +449,13 @@ PR,triton-inference-server/server,8306,docs: Fix typos and grammar issues in mar
 PR,huggingface/transformers,39598,Fix typos and grammar issues in documentation and code,Merged,2025-07-23T08:22:25Z,2025-07-23T12:43:12Z,https://github.com/huggingface/transformers/pull/39598
 PR,langchain-ai/langchain,32201,docs: fix typos in documentation,Merged,2025-07-23T07:43:04Z,2025-07-23T14:43:26Z,https://github.com/langchain-ai/langchain/pull/32201
 PR,permissionlesstech/bitchat,100,docs: fix typos and improve grammar,Closed without merge,2025-07-09T13:45:12Z,,https://github.com/permissionlesstech/bitchat/pull/100
+Issue,apple/containerization,119,[Bug]: doesn't compile with Apple Swift version 6.2-dev,Closed,2025-06-13T13:05:09Z,,https://github.com/apple/containerization/issues/119
 PR,ddddddO/packemon,147,fix: Support both hex and colon-separated MAC address formats in inpu…,Merged,2025-05-28T20:37:44Z,2025-05-29T19:28:53Z,https://github.com/ddddddO/packemon/pull/147
+Issue,ddddddO/packemon,146,macOS で `sudo packemon --send` 実行時のエラー,Closed,2025-05-27T14:43:03Z,,https://github.com/ddddddO/packemon/issues/146
 PR,dimonomid/nerdlog,38,Add Ephemeral SSH Key Support for Enhanced Security,Closed without merge,2025-05-23T14:03:15Z,,https://github.com/dimonomid/nerdlog/pull/38
 PR,dimonomid/nerdlog,37,Improve SSH Config Support with Include and Match Directives,Closed without merge,2025-05-23T14:02:51Z,,https://github.com/dimonomid/nerdlog/pull/37
 PR,dimonomid/nerdlog,36,ephemeral SSH key support,Closed without merge,2025-05-22T07:05:38Z,,https://github.com/dimonomid/nerdlog/pull/36
+Issue,cline/cline,3120,"400 ""This model's maximum prompt length is 131072 but the request contains 136973 tokens.""",Closed,2025-04-25T14:49:07Z,,https://github.com/cline/cline/issues/3120
 PR,malwaredojo/loki,5,bug fixes and improvements,Merged,2025-03-14T18:32:42Z,2025-03-25T05:22:36Z,https://github.com/malwaredojo/loki/pull/5
 PR,malwaredojo/loki,4,Update colours.py,Merged,2025-03-14T16:24:20Z,2025-03-25T05:21:39Z,https://github.com/malwaredojo/loki/pull/4
-Issue,ddddddO/packemon,297,スクラッチ実装と gopacket の差分テストの提案,Open,2026-10-20T13:45:45Z,,https://github.com/ddddddO/packemon/issues/297
-Issue,ddddddO/packemon,289,スクラッチ版 TLS の premaster secret と Finished 検証について（質問）,Open,2026-10-20T07:55:28Z,,https://github.com/ddddddO/packemon/issues/289
-Issue,ddddddO/packemon,288,main でテストが2件失敗している（CI でのテスト実行の提案）,Open,2026-10-20T07:55:25Z,,https://github.com/ddddddO/packemon/issues/288
-Issue,ddddddO/packemon,287,mac/win: IPv6 の TLSv1.2 スクラッチ実装で応答が読み飛ばされる,Open,2026-10-20T07:55:22Z,,https://github.com/ddddddO/packemon/issues/287
-Issue,ddddddO/packemon,286,eBPF のアタッチに失敗すると終了時に panic する,Open,2026-10-20T07:55:18Z,,https://github.com/ddddddO/packemon/issues/286
-Issue,ddddddO/packemon,285,Linux の Monitor で 1500 バイトを超えるフレームが切り詰められる,Open,2026-10-20T07:55:13Z,,https://github.com/ddddddO/packemon/issues/285
-Issue,ddddddO/packemon,284,ICMPv6 Router Solicitation が Monitor に表示されない,Open,2026-10-20T07:55:10Z,,https://github.com/ddddddO/packemon/issues/284
-Issue,ddddddO/packemon,283,チェックサム計算と IPv4 Fragment Offset のエンコードの不具合,Open,2026-10-20T07:55:07Z,,https://github.com/ddddddO/packemon/issues/283
-Issue,ddddddO/packemon,282,Monitor: パケット詳細を表示すると panic して終了する（ICMPv4 エラーメッセージ / DNS）,Open,2026-10-20T07:55:03Z,,https://github.com/ddddddO/packemon/issues/282
-Issue,adamantine-sim/adamantine,503,Input validation always rejects file-based material deposition,Closed,2026-10-16T14:43:15Z,,https://github.com/adamantine-sim/adamantine/issues/503
-Issue,adamantine-sim/adamantine,502,Cooling rate in Microstructure is missing parentheses,Closed,2026-10-16T14:43:11Z,,https://github.com/adamantine-sim/adamantine/issues/502
-Issue,adamantine-sim/adamantine,501,von Mises stress omits sigma_xz and counts sigma_yz twice,Closed,2026-10-16T14:43:08Z,,https://github.com/adamantine-sim/adamantine/issues/501
-Issue,alibaba/zvec,535,Proposal: opt-in benchmarks/ harness for per-query scan throughput (ThreadPool + SIMD dispatch),Open,2026-06-28T08:29:36Z,,https://github.com/alibaba/zvec/issues/535
-Issue,alibaba/zvec,533,[Enhance]: MatrixRotator::rotate() strided column access — loop interchange gives ~12–15× single-thread speedup,Closed,2026-06-27T13:32:00Z,,https://github.com/alibaba/zvec/issues/533
-Issue,NVIDIA/NemoClaw,2291,0.0.35 OpenShell compat: supervisor↔gateway wire change breaks existing NemoClaw sandboxes on cluster upgrade,Closed,2026-04-22T17:49:05Z,,https://github.com/NVIDIA/NemoClaw/issues/2291
-Issue,openclaw/openclaw,59005,[Bug]: trusted env-proxy web_search and web_fetch still fail with EAI_AGAIN in v2026.3.31,Closed,2026-04-01T12:45:11Z,,https://github.com/openclaw/openclaw/issues/59005
-Issue,NVIDIA/NemoClaw,1252,Track removal of downstream OpenClaw trusted env-proxy DNS workaround,Closed,2026-04-01T12:45:11Z,,https://github.com/NVIDIA/NemoClaw/issues/1252
-Issue,NVIDIA/NemoClaw,1234,feat: add daily-to-curated memory distillation,Closed,2026-04-01T07:12:22Z,,https://github.com/NVIDIA/NemoClaw/issues/1234
-Issue,NVIDIA/NemoClaw,1233,security: block secret writes into persistent workspace memory,Closed,2026-04-01T07:12:21Z,,https://github.com/NVIDIA/NemoClaw/issues/1233
-Issue,NVIDIA/NemoClaw,1232,feat: add typed memory index and topic files for workspace memory,Closed,2026-04-01T07:12:20Z,,https://github.com/NVIDIA/NemoClaw/issues/1232
-Issue,NVIDIA/NemoClaw,1231,epic: structured memory and secret-safe persistence,Closed,2026-04-01T07:12:18Z,,https://github.com/NVIDIA/NemoClaw/issues/1231
-Issue,NVIDIA/NemoClaw,877,"Dockerfile: gosu binary hardcoded to amd64, breaks DGX Spark (arm64)",Closed,2026-03-25T08:12:00Z,,https://github.com/NVIDIA/NemoClaw/issues/877
-Issue,NVIDIA/OpenShell,597,sec(deploy): apply Pod Security Standards to sandbox namespace,Closed,2026-03-24T21:14:04Z,,https://github.com/NVIDIA/OpenShell/issues/597
-Issue,NVIDIA/OpenShell,596,sec(server): explicitly pin TLS protocol versions for defence in depth,Closed,2026-03-24T21:13:59Z,,https://github.com/NVIDIA/OpenShell/issues/596
-Issue,NVIDIA/OpenShell,595,sec(sandbox): log push may leak sensitive structured fields to gateway,Closed,2026-03-24T21:13:47Z,,https://github.com/NVIDIA/OpenShell/issues/595
-Issue,NVIDIA/OpenShell,594,sec(server): validate environment key names for control characters in exec requests,Closed,2026-03-24T21:13:40Z,,https://github.com/NVIDIA/OpenShell/issues/594
-Issue,NVIDIA/OpenShell,593,sec(sandbox): upgrade Landlock ABI from V2 to highest available,Closed,2026-03-24T21:13:36Z,,https://github.com/NVIDIA/OpenShell/issues/593
-Issue,NVIDIA/OpenShell,592,sec(sandbox): missing 0.0.0.0 (unspecified address) check in SSRF protection,Closed,2026-03-24T21:13:33Z,,https://github.com/NVIDIA/OpenShell/issues/592
-Issue,NVIDIA/OpenShell,590,sec(install): checksum verification silently skipped when sha256sum unavailable,Closed,2026-03-24T21:13:18Z,,https://github.com/NVIDIA/OpenShell/issues/590
-Issue,NVIDIA/OpenShell,589,sec(ci): add cargo-deny for dependency vulnerability scanning,Closed,2026-03-24T21:13:11Z,,https://github.com/NVIDIA/OpenShell/issues/589
-Issue,NVIDIA/OpenShell,588,sec(cli): shell_escape missing null byte and newline rejection,Closed,2026-03-24T21:12:58Z,,https://github.com/NVIDIA/OpenShell/issues/588
-Issue,NVIDIA/OpenShell,587,sec(bootstrap): PKI certificates never expire (validity 1975–4096),Closed,2026-03-24T21:12:49Z,,https://github.com/NVIDIA/OpenShell/issues/587
-Issue,NVIDIA/OpenShell,586,sec(sandbox): graceful degradation to no network namespace isolation,Closed,2026-03-24T21:12:44Z,,https://github.com/NVIDIA/OpenShell/issues/586
-Issue,NVIDIA/OpenShell,585,sec(sandbox): seccomp bypassed entirely when NetworkMode::Allow,Closed,2026-03-24T21:12:32Z,,https://github.com/NVIDIA/OpenShell/issues/585
-Issue,NVIDIA/OpenShell,584,sec(sandbox): BestEffort Landlock silently degrades to no filesystem sandbox,Closed,2026-03-24T21:12:25Z,,https://github.com/NVIDIA/OpenShell/issues/584
-Issue,NVIDIA/OpenShell,583,sec(router): deprecate plaintext api_key field in route config YAML,Closed,2026-03-24T21:12:17Z,,https://github.com/NVIDIA/OpenShell/issues/583
-Issue,NVIDIA/OpenShell,582,sec(server): credentials exposed over gRPC when --no-auth mode is active,Closed,2026-03-24T21:12:04Z,,https://github.com/NVIDIA/OpenShell/issues/582
-Issue,NVIDIA/OpenShell,581,sec(server): provider credentials stored unencrypted at rest in SQLite,Closed,2026-03-24T21:11:59Z,,https://github.com/NVIDIA/OpenShell/issues/581
-Issue,NVIDIA/OpenShell,580,sec(sandbox): non-constant-time HMAC comparison in SSH handshake,Closed,2026-03-24T21:11:51Z,,https://github.com/NVIDIA/OpenShell/issues/580
-Issue,NVIDIA/OpenShell,579,sec(sandbox): reduce SYS_ADMIN and SYS_PTRACE capabilities on sandbox pods,Closed,2026-03-24T21:11:37Z,,https://github.com/NVIDIA/OpenShell/issues/579
-Issue,NVIDIA/OpenShell,578,"sec(sandbox): seccomp filter allows dangerous syscalls (ptrace, mount, unshare, bpf)",Closed,2026-03-24T21:11:22Z,,https://github.com/NVIDIA/OpenShell/issues/578
-Issue,NVIDIA/OpenShell,577,sec(server): no gRPC auth middleware when allow_unauthenticated is enabled,Closed,2026-03-24T21:11:02Z,,https://github.com/NVIDIA/OpenShell/issues/577
-Issue,NVIDIA/OpenShell,576,sec(server): unauthenticated WebSocket tunnel bypasses mTLS,Closed,2026-03-24T21:10:45Z,,https://github.com/NVIDIA/OpenShell/issues/576
-Issue,NVIDIA/NemoClaw,809,[SECURITY] No process limit (ulimit -u unlimited) — fork bomb unprotected,Closed,2026-03-24T13:07:53Z,,https://github.com/NVIDIA/NemoClaw/issues/809
-Issue,NVIDIA/NemoClaw,808,[SECURITY] netcat (nc) available in sandbox image,Closed,2026-03-24T13:07:51Z,,https://github.com/NVIDIA/NemoClaw/issues/808
-Issue,NVIDIA/NemoClaw,807,[SECURITY] gcc available in sandbox image — unnecessary attack surface,Closed,2026-03-24T13:07:33Z,,https://github.com/NVIDIA/NemoClaw/issues/807
-Issue,NVIDIA/NemoClaw,739,"Dockerfile: pinned OpenClaw version, restrictive allowedOrigins, no way to update in sandbox",Closed,2026-03-23T21:53:31Z,,https://github.com/NVIDIA/NemoClaw/issues/739
-Issue,NVIDIA/NemoClaw,738,setup-spark does not build sandbox image; confusing onboard flow,Closed,2026-03-23T21:53:21Z,,https://github.com/NVIDIA/NemoClaw/issues/738
-Issue,NVIDIA/NemoClaw,737,Installer: placeholder npm package clobbers real NemoClaw installation,Closed,2026-03-23T21:53:15Z,,https://github.com/NVIDIA/NemoClaw/issues/737
-Issue,NVIDIA/NemoClaw,488,Sandbox egress proxy blocks GitHub access for OpenClaw agent despite policy allowing it,Closed,2026-03-20T13:36:28Z,,https://github.com/NVIDIA/NemoClaw/issues/488
-Issue,openclaw/openclaw,49950,"Gateway resets controlUi.allowedOrigins on every config reload, blocking external dashboards",Closed,2026-03-18T17:52:57Z,,https://github.com/openclaw/openclaw/issues/49950
-Issue,builderz-labs/mission-control,449,Cannot connect to OpenClaw gateway inside NemoClaw sandbox — origin mismatch,Closed,2026-03-18T17:49:17Z,,https://github.com/builderz-labs/mission-control/issues/449
-Issue,NVIDIA/NemoClaw,328,Mission Control cannot connect to OpenClaw gateway inside NemoClaw sandbox,Closed,2026-03-18T17:22:44Z,,https://github.com/NVIDIA/NemoClaw/issues/328
-Issue,NVIDIA/NemoClaw,311,OpenClaw gateway inside sandbox requires manual start after every reboot,Closed,2026-03-18T13:28:13Z,,https://github.com/NVIDIA/NemoClaw/issues/311
-Issue,NVIDIA/NemoClaw,307,Sandbox egress proxy blocks direct NVIDIA API access despite network policy allowing it,Closed,2026-03-18T12:35:40Z,,https://github.com/NVIDIA/NemoClaw/issues/307
-Issue,NVIDIA-NeMo/Guardrails,1720,Python 3.14 support: langchain Chain.dict() shadows builtin under PEP 649,Open,2026-03-12T06:04:02Z,,https://github.com/NVIDIA-NeMo/Guardrails/issues/1720
-Issue,alibaba/zvec,180,Proposal: Python GPU-accelerated indexing with Collection API integration,Closed,2026-02-26T08:05:22Z,,https://github.com/alibaba/zvec/issues/180
-Issue,alibaba/zvec,179,Proposal: GPU buffer loader for IndexProvider integration,Closed,2026-02-26T08:05:01Z,,https://github.com/alibaba/zvec/issues/179
-Issue,alibaba/zvec,178,Proposal: C++ header-only Product Quantization and SVD Procrustes OPQ,Closed,2026-02-26T08:04:50Z,,https://github.com/alibaba/zvec/issues/178
-Issue,alibaba/zvec,177,Proposal: simdgroup-optimized Metal compute kernels,Closed,2026-02-26T08:04:35Z,,https://github.com/alibaba/zvec/issues/177
-Issue,openclaw/openclaw,21146,Gateway pairing-required loops need requestId-aware recovery hints,Closed,2026-02-19T18:23:04Z,,https://github.com/openclaw/openclaw/issues/21146
-Issue,apple/containerization,119,[Bug]: doesn't compile with Apple Swift version 6.2-dev,Closed,2025-06-13T13:05:09Z,,https://github.com/apple/containerization/issues/119
-Issue,ddddddO/packemon,146,macOS で `sudo packemon --send` 実行時のエラー,Closed,2025-05-27T14:43:03Z,,https://github.com/ddddddO/packemon/issues/146
-Issue,cline/cline,3120,"400 ""This model's maximum prompt length is 131072 but the request contains 136973 tokens.""",Closed,2025-04-25T14:49:07Z,,https://github.com/cline/cline/issues/3120
 Issue,atelierBek/selectric,2,issue with selectric roman .otf,Open,2020-08-24T19:00:42Z,,https://github.com/atelierBek/selectric/issues/2

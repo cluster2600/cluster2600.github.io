@@ -138,3 +138,52 @@ main > .page-lead { display: block !important; padding: 42px 0 54px !important; 
  .archive-photo figcaption { font-size: 16px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+/* ============ Site-wide award layer (Dec 2026) ============ */
+body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: Archivo, Inter, sans-serif; letter-spacing: -.02em; }
+p, li, td, figcaption { line-height: 1.65; }
+::selection { background: var(--sig); color: #fff; }
+.site-header nav::before { content: "MAXIME GRENU"; margin-right: auto; font-family: Archivo, sans-serif; font-weight: 900; font-size: 15px; letter-spacing: .14em; color: var(--inkx); }
+.detail-page .site-header nav::before { content: "MAXIME GRENU"; }
+/* page-lead heroes (experience / writing / personal) */
+.page-lead { padding: 76px 0 58px !important; border-bottom: 1px solid var(--line) !important; }
+.page-lead h1 { font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(38px, 6vw, 80px); line-height: 1.02; letter-spacing: -.03em; text-transform: none; }
+.page-lead > p:not(.eyebrow) { font-size: 19px; color: #33414a; max-width: 720px; }
+.back-link { font-family: "Selectric Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--sig); text-decoration: none; border-bottom: 1px solid var(--sig); padding-bottom: 2px; }
+.section-links { gap: 10px; }
+.section-links a { font-family: "Selectric Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--inkx); border: 1.5px solid var(--inkx); border-radius: 999px; padding: 9px 18px; transition: background .2s, color .2s; }
+.section-links a:hover { background: var(--inkx); color: #fff; }
+/* experience stories */
+.field-story, .story-copy { max-width: 880px; }
+.story-copy h2, .field-story h2 { font-weight: 800; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; }
+.story-copy p, .field-story p { font-size: 16.5px; color: #33414a; }
+.experience-photo img, .ehl-campus-photo img, .installation-photo img, .presentation-photo img, .team-photo img { aspect-ratio: 16/10; object-fit: cover; width: 100%; border-radius: 4px; }
+.credential-group { border-top: 3px solid var(--inkx); padding-top: 22px; }
+.credly-badge { transition: transform .3s; }
+.credly-badge:hover { transform: translateY(-4px); }
+.credly-badge img, .oracle-badge img { aspect-ratio: 1; object-fit: contain; }
+/* software showcase */
+.software-project img.thumb-image, .software-project .thumb-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px 6px 0 0; }
+.software-project.thumb-compilot img, .software-project img[src*="compilot"], .software-project img[src*="latex"] { object-fit: contain; background: #eceaff; }
+.software-project { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.software-project:hover { transform: translateY(-4px); }
+/* writing */
+.paper-entry { border-top: 1px solid var(--line); padding-top: 34px; }
+.paper-entry h2, .paper-entry h3 { font-weight: 800; font-size: clamp(24px, 3vw, 38px); line-height: 1.2; }
+.paper-abstract { color: #33414a; font-size: 16.5px; max-width: 860px; }
+/* personal archive */
+.archive-photo img { aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+.archive-photo figcaption h3 { font-family: Archivo, sans-serif; font-weight: 800; }
+.hobby-projects .project-preview img { aspect-ratio: 16/9; object-fit: cover; width: 100%; border-radius: 6px; }
+/* footer panel on every page */
+footer { background: var(--inkx); color: var(--paperx); border-radius: 28px; padding: 56px 44px 36px; margin: 30px auto 36px; max-width: 1180px; }
+footer .section-intro h2, footer h2 { font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(30px, 4.4vw, 56px); text-transform: uppercase; color: #fff; letter-spacing: -.02em; }
+footer .footer-email { font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(20px, 3vw, 36px); color: var(--sig); text-decoration: none; word-break: break-all; }
+footer .footer-email:hover { text-decoration: underline; }
+footer .button-secondary { border: 1.5px solid rgba(242,239,233,.5); border-radius: 999px; padding: 12px 22px; text-decoration: none; display: inline-block; color: var(--paperx); }
+footer .button-secondary:hover { border-color: #fff; }
+footer .footer-meta, footer .colophon, footer .personal-link { color: rgba(242,239,233,.62); font-size: 13px; }
+footer a { color: var(--paperx); }
+@media(max-width:900px){ .site-header nav::before { display: none; } .page-lead { padding: 52px 0 40px !important; } }
+@media(max-width:600px){ footer { padding: 40px 22px 28px; border-radius: 20px; } }
