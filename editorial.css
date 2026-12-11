@@ -75,7 +75,7 @@ img { height: auto; }
 .writing-preview h3 a:hover { color: var(--sig); }
 .newsletter-band { background: var(--inkx); color: var(--paperx); border-radius: 24px; padding: 44px 40px 36px; margin: 8px 0 44px; }
 .newsletter-band h2 { font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(30px, 4vw, 52px); text-transform: uppercase; letter-spacing: -.02em; color: #fff; margin: 10px 0 6px; }
-.newsletter-band .newsletter-tagline { font-family: "Selectric Mono", monospace; font-size: 14px; letter-spacing: .06em; color: var(--sig); margin-bottom: 18px; }
+.newsletter-band .newsletter-tagline { font-family: "Selectric Mono", monospace; font-size: 14px; letter-spacing: .06em; color: #C9A24B; margin-bottom: 18px; }
 .newsletter-band p { color: rgba(242,239,233,.78); max-width: 680px; }
 .newsletter-latest { border-top: 1px solid var(--line-l); margin-top: 26px; padding-top: 22px; }
 .newsletter-latest-label { font-family: "Selectric Mono", monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--sig); display: block; margin-bottom: 8px; }
