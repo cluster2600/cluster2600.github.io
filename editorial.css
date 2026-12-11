@@ -10,6 +10,7 @@ body { background: #fdfcf8; }
 .site-header nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 3px; transition: border-color .2s, color .2s; }
 .site-header nav a:hover, .site-header nav a[aria-current] { border-bottom-color: var(--sig); color: var(--sig); }
 .site-header nav .nav-malt { background: var(--sig); padding: 10px 18px; color: #fff; border: 0; border-radius: 999px; letter-spacing: .1em; }
+.malt-icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 7px; }
 .site-header nav .nav-malt:hover { background: #16382A; color: #fff; }
 .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: var(--sig); }
 img { height: auto; }
@@ -208,3 +209,6 @@ footer .colophon { display: block; margin-top: 14px; }
 footer a { color: var(--paperx); }
 @media(max-width:900px){ .site-header nav::before { display: none; } .page-lead { padding: 52px 0 40px !important; } }
 @media(max-width:600px){ footer { padding: 40px 22px 28px; border-radius: 20px; } }
+
+.malt-icon { width:16px; height:16px; vertical-align:-2px; margin-right:6px; }
+.site-header nav .nav-malt .malt-icon { filter:brightness(0) invert(1); }
