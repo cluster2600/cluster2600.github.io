@@ -310,3 +310,6 @@ footer .section-intro p, .editorial-home footer p { color: #C9D4CC; }
 .oss-name { overflow-wrap: anywhere; }
 @media (max-width: 900px) { .oss-logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .oss-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* v41 (2026-12-11): smaller logo-wall names on phones so long names (Transformers) fit one line. */
+@media (max-width: 560px) { .oss-name { font-size: 10px; } }
