@@ -200,6 +200,9 @@ footer .button-secondary { border: 1.5px solid rgba(242,239,233,.5); border-radi
 .newsletter-band .eyebrow, .newsletter-latest-label { color: #C9A24B; }
 footer .button-secondary:hover { border-color: #fff; }
 footer .footer-meta, footer .colophon, footer .personal-link { color: rgba(242,239,233,.62); font-size: 13px; }
+footer .footer-meta { margin-top: 26px; }
+footer .personal-link { display: block; margin-top: 22px; }
+footer .colophon { display: block; margin-top: 14px; }
 footer a { color: var(--paperx); }
 @media(max-width:900px){ .site-header nav::before { display: none; } .page-lead { padding: 52px 0 40px !important; } }
 @media(max-width:600px){ footer { padding: 40px 22px 28px; border-radius: 20px; } }
