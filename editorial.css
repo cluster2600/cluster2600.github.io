@@ -301,3 +301,12 @@ footer .section-intro p, .editorial-home footer p { color: #C9D4CC; }
 .oss-media img { width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; display: block; border: 1px solid #1c2e31; border-radius: 6px; background: #10151a; }
 .oss-media figcaption { font-family: "Selectric Mono", monospace; font-size: 12px; color: #59616a; margin-top: 8px; line-height: 1.5; }
 .oss-media figcaption a { color: var(--sig); }
+
+/* v40 (2026-12-11): logo-wall tracks must be minmax(0,1fr) - default fr minimums
+   (long logo names) pushed the column past small viewports. */
+.oss-logo-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.oss-logo-wall a { min-width: 0; }
+.oss-logo-wall img { max-width: min(92px, 100%); }
+.oss-name { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .oss-logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .oss-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
