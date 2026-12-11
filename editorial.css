@@ -39,6 +39,22 @@ img { height: auto; }
 .image-band a:hover img { transform: scale(1.03); }
 .image-band figcaption { position: absolute; left: 22px; bottom: 18px; color: #fff; background: rgba(10,15,20,.55); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; font-family: "Selectric Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .newsletter-portrait { width: 92px; height: 92px; object-fit: cover; border-radius: 50%; border: 2px solid #C9A24B; float: right; margin: 4px 0 12px 20px; }
+/* marquee band */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; margin: 10px 0 34px; }
+.marquee-track { display: flex; gap: 0; width: max-content; animation: marquee-slide 36s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(20px, 2.6vw, 34px); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; padding-right: 18px; color: var(--inkx); }
+.marquee-track span i { font-style: normal; color: var(--sig); padding-right: 18px; }
+@keyframes marquee-slide { to { transform: translateX(-50%); } }
+/* scroll-driven parallax (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  .image-band img { animation: parallax-y linear both; animation-timeline: view(); }
+}
+@keyframes parallax-y { from { transform: translateY(-3%) scale(1.06); } to { transform: translateY(3%) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .image-band img { animation: none; }
+}
 .editorial-home main > .selected-stories { display: block; padding: 64px 0 48px; }
 .section-heading { margin-bottom: 44px; }
 .section-heading h2 { font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 52px); line-height: 1.08; letter-spacing: -.02em; }
