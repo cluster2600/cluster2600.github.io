@@ -58,7 +58,7 @@ img { height: auto; }
 .credential-strip { display: flex; flex-wrap: wrap; gap: 22px; padding: 28px 0 10px; }
 .credential-strip a { transition: transform .3s; display: block; }
 .credential-strip a:hover { transform: translateY(-4px); }
-.credential-strip img { height: 124px; width: auto; max-width: 250px; object-fit: contain; }
+.credential-strip img { height: 96px; width: auto; max-width: 200px; object-fit: contain; }
 .writing-preview article + article { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 26px; }
 .writing-preview article .eyebrow { font-size: 11px; margin-bottom: 10px; }
 .writing-preview h3 { font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; margin-bottom: 12px; }
@@ -177,7 +177,9 @@ p, li, td, figcaption { line-height: 1.65; }
 .credential-group { border-top: 3px solid var(--inkx); padding-top: 22px; }
 .credly-badge { transition: transform .3s; }
 .credly-badge:hover { transform: translateY(-4px); }
-.credly-badge img, .oracle-badge img { height: 124px; width: auto; max-width: 250px; object-fit: contain; }
+.credly-badge img, .oracle-badge img { height: 96px; width: auto; max-width: 200px; object-fit: contain; flex: none; }
+.credly-badge { display: flex; align-items: center; gap: 18px; }
+.credly-badge > span { min-width: 0; }
 /* software showcase */
 .software-project img.thumb-image, .software-project .thumb-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px 6px 0 0; }
 .software-project.thumb-compilot img, .software-project img[src*="compilot"], .software-project img[src*="latex"] { object-fit: contain; background: #eceaff; }
