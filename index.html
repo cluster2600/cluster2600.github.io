@@ -6,20 +6,20 @@
   <title>AI infrastructure &amp; platform architecture | Maxime Grenu</title>
   <meta name="description" content="I build AI infrastructure. I lead the teams that run it. Explore my work in scientific computing, banking and production AI from Switzerland.">
   <meta property="og:title" content="AI infrastructure &amp; platform architecture | Maxime Grenu">
-  <meta property="og:description" content="I build AI infrastructure. I lead the teams that run it. Watch Friday at Noon, a short film about the 160 TB recovery.">
+  <meta property="og:description" content="I build AI infrastructure. I lead the teams that run it. Watch The Other Side of the Screen, my journey from IT support to AI.">
   <meta property="og:url" content="https://cluster2600.github.io/">
-  <meta property="og:image" content="https://cluster2600.github.io/assets/video/friday-poster.webp">
-  <meta property="og:image:alt" content="Maxime Grenu in Friday at Noon">
+  <meta property="og:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp">
+  <meta property="og:image:alt" content="Maxime Grenu in The Other Side of the Screen">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI infrastructure &amp; platform architecture | Maxime Grenu">
-  <meta name="twitter:description" content="I build AI infrastructure. I lead the teams that run it. Watch Friday at Noon, a short film about the 160 TB recovery.">
-  <meta name="twitter:image" content="https://cluster2600.github.io/assets/video/friday-poster.webp">
+  <meta name="twitter:description" content="I build AI infrastructure. I lead the teams that run it. Watch The Other Side of the Screen, my journey from IT support to AI.">
+  <meta name="twitter:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp">
   <link rel="canonical" href="https://cluster2600.github.io/">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="font" href="assets/fonts/SelectricMono.otf" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=portrait">
+  <script src="home.js?v=portrait" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,30 +67,27 @@
       </div>
       <figure id="film" aria-labelledby="film-title">
         <div class="screen">
-          <a id="filmSoundBtn" href="assets/video/friday-en.mp4" aria-label="Play Friday at Noon in English">
-            <img src="assets/video/friday-poster.webp" alt="Maxime Grenu" width="1600" height="900" fetchpriority="high">
+          <a id="filmSoundBtn" href="assets/video/portrait-en.mp4" aria-label="Play The Other Side of the Screen in English">
+            <img src="assets/video/portrait-poster.webp" alt="Maxime Grenu" width="1600" height="900" fetchpriority="high">
             <span class="play">
               <span class="play-icon" aria-hidden="true"></span>
-              <span>Watch the film</span>
-              <span class="runtime">1:05</span>
+              <span id="play-label">Watch the film</span>
+              <span class="runtime">1:20</span>
             </span>
           </a>
           <video id="profileFilm" width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title" hidden>
-            <track kind="captions" label="English" srclang="en" src="assets/video/friday-en.vtt">
-            <track kind="captions" label="Français" srclang="fr" src="assets/video/friday-fr.vtt">
+            <track kind="captions" label="English" srclang="en" src="assets/video/portrait-en.vtt">
+            <track kind="captions" label="Français" srclang="fr" src="assets/video/portrait-fr.vtt">
           </video>
         </div>
         <figcaption>
           <div class="film-info">
-            <h2 id="film-title">Friday at Noon</h2>
+            <h2 id="film-title">The Other Side of the Screen</h2>
             <div class="options" hidden>
-              <label>
-                <span class="sr-only">Audio language</span>
-                <select id="filmLanguage">
-                  <option value="en" lang="en">English</option>
-                  <option value="fr" lang="fr">Français</option>
-                </select>
-              </label>
+              <div id="filmLanguage" role="group" aria-label="Film language / Langue du film">
+                <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                <button type="button" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+              </div>
               <label>
                 <span class="sr-only">Video resolution</span>
                 <select id="filmQuality">
@@ -99,11 +96,23 @@
                 </select>
               </label>
             </div>
-            <a id="transcript" href="film.html#en">Transcript</a>
+            <a id="transcript" href="portrait.html#en">Transcript</a>
           </div>
-          <noscript><a href="assets/video/friday-fr.mp4" lang="fr">Voir le film en français</a></noscript>
+          <noscript>
+            <a href="assets/video/portrait-fr.mp4" lang="fr">Voir le portrait en français</a>
+            <p>Friday at Noon · The 160 TB recovery · 1:05</p>
+            <p class="credit">This film uses an authorised AI clone of my voice.</p>
+            <a href="assets/video/friday-en.mp4">English</a> ·
+            <a href="assets/video/friday-fr.mp4" lang="fr">Français</a> ·
+            <a href="film.html">Transcripts</a>
+          </noscript>
           <p id="filmStatus" role="status"></p>
-          <p class="credit">AI narration uses an authorised clone of my voice. The film includes animated archive photos, AI illustrations and a simulation.</p>
+          <p class="credit" hidden></p>
+          <a id="other-film" href="?film=friday&amp;lang=en#film" hidden>
+            <span class="play-icon" aria-hidden="true"></span>
+            <span><strong>Friday at Noon</strong> <span class="subject">The 160 TB recovery</span></span>
+            <span class="runtime">1:05</span>
+          </a>
         </figcaption>
       </figure>
       <div class="invitation">

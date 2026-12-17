@@ -147,8 +147,13 @@ h1 em {
 }
 #filmSoundBtn:hover .play-icon { background: var(--paper); }
 .runtime { margin-left: auto; letter-spacing: .03em; font: 17px Selectric, monospace; }
-.film-info { gap: 20px; margin: 11px 0 4px; flex-wrap: wrap; }
+.film-info { gap: 4px 16px; margin: 11px 0 4px; flex-wrap: wrap; }
 #film-title { margin-right: auto; font: italic 26px/1.2 Georgia, serif; letter-spacing: -.033em; }
+#filmLanguage { display: flex; }
+#filmLanguage button { min-height: 44px; min-width: 44px; font-size: 15px; font-weight: 600; }
+#filmLanguage button[aria-pressed=true] { color: var(--forest); box-shadow: inset 0 -3px var(--amber); }
+#filmLanguage button[aria-pressed=false] { color: var(--muted); }
+#filmLanguage button:hover { background: #ecefe4; }
 .options { gap: 12px; }
 .options select {
   appearance: none;
@@ -176,7 +181,26 @@ h1 em {
 figcaption a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; }
 figcaption a:hover { color: var(--amber); }
 #filmStatus:not(:empty) { margin-block: 12px; }
-.credit { font-size: 14px; line-height: 1.42; color: var(--muted); }
+.credit { margin-top: 10px; font-size: 14px; line-height: 1.42; color: var(--muted); }
+#other-film {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  line-height: 1.45;
+}
+#other-film .play-icon { width: 36px; flex: none; background: transparent; border: 1px solid var(--forest); }
+#other-film:hover .play-icon { background: var(--gold); border-color: var(--gold); }
+#other-film strong { font-size: 17px; letter-spacing: -.025em; }
+#other-film .subject { color: var(--muted); margin-left: 8px; }
+#other-film .runtime { font-size: 15px; }
+@media (max-width: 1300px) {
+  #other-film .subject { display: block; margin-left: 0; }
+  #film-title { width: 100%; }
+  #transcript { margin-left: auto; }
+}
 
 #experience, .library { border-top: 1px solid var(--line); padding-block: clamp(36px, 3.2vw, 55px) clamp(52px, 5vw, 84px); }
 :where(section, .story, #film) { scroll-margin-top: 24px; }
