@@ -22,6 +22,7 @@ const quality = document.querySelector('#filmQuality');
 const transcript = document.querySelector('#transcript');
 const statusLine = document.querySelector('#filmStatus');
 const direct = document.querySelector('#open-film');
+const posterLink = document.querySelector('#direct-poster');
 const title = document.querySelector('#film-title');
 const credit = document.querySelector('#film .credit');
 const other = document.querySelector('#other-film');
@@ -41,7 +42,7 @@ const films = {
 let film = params.get('film') === 'friday' ? 'friday' : 'portrait';
 let lang = (params.get('lang') || navigator.language).startsWith('fr') ? 'fr' : 'en';
 
-// Start with the same-site MP4 on phones. Let the browser handle the first tap.
+// Keep playback under native controls, including the first tap.
 const smallScreen = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 quality.value = navigator.connection?.saveData || smallScreen ? '720' : '1080';
 
@@ -50,11 +51,16 @@ function videoSources() {
   const hd = { url: 'assets/video/' + name + '.mp4', resolution: '1080' };
   const mobile = { url: 'assets/video/' + name + '-720.mp4', resolution: '720' };
   const originals = movie.dataset.originalBase;
-  const sources = [hd];
-  if (originals) sources.unshift({ url: originals + name + '.mp4', resolution: '1080' });
-  if (quality.value === '720') sources.unshift(mobile);
-  else sources.push(mobile);
-  return sources;
+  const full = [hd];
+  if (originals) full.unshift({ url: originals + name + '.mp4', resolution: '1080' });
+
+  // Independent HLS segments avoid byte-range requests against one large MP4.
+  const compact = [mobile];
+  if (originals && movie.canPlayType('application/vnd.apple.mpegurl')) {
+    const url = new URL('/hls/v1/' + name + '/index.m3u8', originals).href;
+    compact.unshift({ url, resolution: '720' });
+  }
+  return quality.value === '720' ? compact.concat(full) : full.concat(compact);
 }
 
 function updateLinks() {
@@ -93,7 +99,10 @@ let attemptId = 0;
 let stallTimer;
 
 function loadMovie(time, resume) {
+  const requestedQuality = quality.value;
   const sources = videoSources();
+  movie.hidden = false;
+  posterLink.hidden = true;
   retry.hidden = true;
   statusLine.textContent = '';
   movie.lang = lang;
@@ -102,7 +111,6 @@ function loadMovie(time, resume) {
     const id = ++attemptId;
     clearTimeout(stallTimer);
     const source = sources.shift();
-    quality.value = source.resolution;
 
     function recover() {
       if (id !== attemptId) return;
@@ -114,10 +122,19 @@ function loadMovie(time, resume) {
         return;
       }
       ++attemptId;
+      quality.value = requestedQuality;
+      movie.pause();
+      movie.hidden = true;
+      posterLink.href = direct.href;
+      posterLink.lang = lang;
+      posterLink.querySelector('img').src = movie.poster;
+      posterLink.querySelector('span').textContent = lang === 'fr'
+        ? 'Voir la vidéo directement ↗' : 'Play video directly ↗';
+      posterLink.hidden = false;
       retry.hidden = false;
       statusLine.textContent = lang === 'fr'
-        ? 'Lecture impossible. Réessayez ou ouvrez la vidéo directement.'
-        : 'Couldn’t play the film. Try again or open the video directly.';
+        ? 'Touchez l’image pour ouvrir le film dans le lecteur de votre appareil.'
+        : 'Tap the image to open the film in your device’s video player.';
     }
 
     // A blocked host can leave play() pending without firing a media error.
@@ -130,6 +147,7 @@ function loadMovie(time, resume) {
     }
 
     movie.onloadedmetadata = () => {
+      quality.value = source.resolution;
       if (time > 0) movie.currentTime = time;
       if (!resume) statusLine.textContent = '';
     };

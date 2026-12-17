@@ -108,6 +108,17 @@ h1 em {
 .screen { position: relative; aspect-ratio: 16 / 9; background: var(--ink); }
 .screen video { height: 100%; object-fit: contain; }
 .screen video:focus-visible { outline-color: var(--amber); }
+#direct-poster { position: absolute; inset: 0; display: grid; justify-items: center; align-items: end; }
+#direct-poster img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+#direct-poster span {
+  position: relative;
+  margin-bottom: 5%;
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: white;
+  background: var(--forest);
+  font-weight: 600;
+}
 .play-icon {
   width: clamp(46px, 4.4vw, 68px);
   aspect-ratio: 1;
