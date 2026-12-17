@@ -21,6 +21,7 @@ const languages = document.querySelectorAll('#filmLanguage button');
 const quality = document.querySelector('#filmQuality');
 const transcript = document.querySelector('#transcript');
 const statusLine = document.querySelector('#filmStatus');
+const direct = document.querySelector('#open-film');
 const title = document.querySelector('#film-title');
 const credit = document.querySelector('#film .credit');
 const other = document.querySelector('#other-film');
@@ -40,22 +41,37 @@ const films = {
 let film = params.get('film') === 'friday' ? 'friday' : 'portrait';
 let lang = (params.get('lang') || navigator.language).startsWith('fr') ? 'fr' : 'en';
 
-if (navigator.connection?.saveData || matchMedia('(max-width: 800px)').matches) {
+if (navigator.connection?.saveData || (!movie.dataset.originalBase && matchMedia('(max-width: 800px)').matches)) {
   quality.value = '720';
+}
+
+function videoSources() {
+  const name = film + '-' + lang;
+  const hd = { url: 'assets/video/' + name + '.mp4', resolution: '1080' };
+  const mobile = { url: 'assets/video/' + name + '-720.mp4', resolution: '720' };
+  const originals = movie.dataset.originalBase;
+  const sources = quality.value === '720' ? [mobile, hd] : [hd, mobile];
+  if (originals && quality.value === '1080') {
+    sources.unshift({ url: originals + name + '.mp4', resolution: '1080' });
+  }
+  return sources;
 }
 
 function updateLinks() {
   const french = lang === 'fr';
   const next = film === 'portrait' ? 'friday' : 'portrait';
-  const suffix = quality.value === '720' ? '-720' : '';
   const poster = film === 'portrait' && french ? 'portrait-poster-fr' : film + '-poster';
   title.textContent = films[film][lang][0];
   title.lang = lang;
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-  play.href = 'assets/video/' + film + '-' + lang + suffix + '.mp4';
+  play.href = videoSources()[0].url;
+  direct.href = play.href;
+  direct.lang = lang;
+  direct.textContent = french ? 'Ouvrir la vidéo directement ↗' : 'Open video directly ↗';
   play.lang = lang;
   play.setAttribute('aria-label', french ? 'Voir ' + title.textContent + ' en français' : 'Play ' + title.textContent + ' in English');
   play.querySelector('img').src = 'assets/video/' + poster + '.webp';
+  movie.poster = play.querySelector('img').src;
   play.querySelector('.runtime').textContent = films[film].duration;
   document.querySelector('#play-label').textContent = french ? 'Voir le film' : 'Watch the film';
   transcript.href = films[film].transcript + '#' + lang;
@@ -78,30 +94,62 @@ function updateLinks() {
 }
 
 function loadMovie(time, resume) {
+  const sources = videoSources();
+  statusLine.lang = lang;
   statusLine.textContent = '';
-  movie.src = play.href;
+  direct.hidden = true;
   movie.lang = lang;
-  movie.preload = 'metadata';
-  movie.onloadedmetadata = () => {
-    if (time > 0) movie.currentTime = time;
-  };
-  if (resume) {
-    movie.play().catch(error => {
-      if (error.name === 'NotAllowedError') statusLine.textContent = lang === 'fr'
-        ? 'Appuyez sur Lecture pour continuer.' : 'Press play in the video controls to continue.';
-    });
-  }
-}
+  movie.preload = 'auto';
 
-movie.addEventListener('error', () => {
-  statusLine.textContent = lang === 'fr'
-    ? 'Lecture impossible. Essayez une autre résolution ou lisez la transcription.'
-    : 'Playback unavailable. Try another resolution or read the transcript.';
-});
+  function attempt() {
+    const source = sources.shift();
+    quality.value = source.resolution;
+    direct.href = source.url;
+    movie.onloadedmetadata = () => {
+      if (time > 0) movie.currentTime = time;
+    };
+    movie.onerror = () => {
+      if (!movie.error || movie.error.code === MediaError.MEDIA_ERR_ABORTED) return;
+      direct.hidden = false;
+      if (sources.length) {
+        time = movie.currentTime || time;
+        statusLine.textContent = lang === 'fr' ? 'Essai d’une autre version…' : 'Trying another version…';
+        attempt();
+        return;
+      }
+      movie.hidden = true;
+      play.hidden = false;
+      statusLine.textContent = lang === 'fr'
+        ? 'Lecture impossible. Réessayez ou ouvrez la vidéo directement.'
+        : 'Couldn’t play the film. Try again or open the video directly.';
+    };
+    movie.onplaying = () => {
+      statusLine.textContent = '';
+      direct.hidden = true;
+    };
+    movie.src = source.url;
+    movie.load();
+    if (resume) {
+      movie.play().catch(error => {
+        if (error.name !== 'NotAllowedError') return;
+        direct.hidden = false;
+        statusLine.textContent = lang === 'fr'
+          ? 'Appuyez sur Lecture pour continuer.' : 'Press play in the video controls to continue.';
+      });
+    }
+  }
+
+  attempt();
+}
 
 function changeVersion() {
   updateLinks();
-  if (!movie.hidden) loadMovie(movie.ended ? 0 : movie.currentTime, !movie.paused);
+  if (movie.hidden) {
+    statusLine.textContent = '';
+    direct.hidden = true;
+    return;
+  }
+  loadMovie(movie.ended ? 0 : movie.currentTime, !movie.paused);
 }
 
 function rememberSelection() {
