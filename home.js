@@ -16,7 +16,7 @@ document.addEventListener('keydown', event => {
 });
 
 const movie = document.querySelector('#profileFilm');
-const play = document.querySelector('#filmSoundBtn');
+const retry = document.querySelector('#retry-film');
 const languages = document.querySelectorAll('#filmLanguage button');
 const quality = document.querySelector('#filmQuality');
 const transcript = document.querySelector('#transcript');
@@ -41,9 +41,9 @@ const films = {
 let film = params.get('film') === 'friday' ? 'friday' : 'portrait';
 let lang = (params.get('lang') || navigator.language).startsWith('fr') ? 'fr' : 'en';
 
-if (navigator.connection?.saveData || (!movie.dataset.originalBase && matchMedia('(max-width: 800px)').matches)) {
-  quality.value = '720';
-}
+// Start with the same-site MP4 on phones. Let the browser handle the first tap.
+const smallScreen = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+quality.value = navigator.connection?.saveData || smallScreen ? '720' : '1080';
 
 function videoSources() {
   const name = film + '-' + lang;
@@ -64,16 +64,12 @@ function updateLinks() {
   title.textContent = films[film][lang][0];
   title.lang = lang;
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-  direct.href = movie.dataset.originalBase + film + '-' + lang + '.mp4';
+  direct.href = 'assets/video/' + film + '-' + lang + '-720.mp4';
+  retry.textContent = french ? 'Réessayer' : 'Retry';
   statusLine.lang = lang;
   direct.lang = lang;
   direct.textContent = french ? 'Ouvrir la vidéo directement ↗' : 'Open video directly ↗';
-  play.lang = lang;
-  play.setAttribute('aria-label', french ? 'Voir ' + title.textContent + ' en français' : 'Play ' + title.textContent + ' in English');
-  play.querySelector('img').src = 'assets/video/' + poster + '.webp';
-  movie.poster = play.querySelector('img').src;
-  play.querySelector('.runtime').textContent = films[film].duration;
-  document.querySelector('#play-label').textContent = french ? 'Voir le film' : 'Watch the film';
+  movie.poster = 'assets/video/' + poster + '.webp';
   transcript.href = films[film].transcript + '#' + lang;
   transcript.lang = lang;
   transcript.textContent = french ? 'Transcription' : 'Transcript';
@@ -98,6 +94,7 @@ let stallTimer;
 
 function loadMovie(time, resume) {
   const sources = videoSources();
+  retry.hidden = true;
   statusLine.textContent = '';
   movie.lang = lang;
 
@@ -117,9 +114,7 @@ function loadMovie(time, resume) {
         return;
       }
       ++attemptId;
-      movie.removeAttribute('src');
-      movie.load();
-      play.hidden = false;
+      retry.hidden = false;
       statusLine.textContent = lang === 'fr'
         ? 'Lecture impossible. Réessayez ou ouvrez la vidéo directement.'
         : 'Couldn’t play the film. Try again or open the video directly.';
@@ -136,13 +131,21 @@ function loadMovie(time, resume) {
 
     movie.onloadedmetadata = () => {
       if (time > 0) movie.currentTime = time;
+      if (!resume) statusLine.textContent = '';
     };
     movie.onerror = () => {
       if (movie.error && movie.error.code !== MediaError.MEDIA_ERR_ABORTED) recover();
     };
+    movie.onplay = () => {
+      resume = true;
+      watchPlayback();
+    };
     movie.onwaiting = watchPlayback;
     movie.onpause = () => {
-      if (movie.paused) clearTimeout(stallTimer);
+      if (movie.paused && !movie.error) {
+        clearTimeout(stallTimer);
+        resume = false;
+      }
     };
     movie.onplaying = () => {
       clearTimeout(stallTimer);
@@ -151,7 +154,7 @@ function loadMovie(time, resume) {
 
     if (movie.getAttribute('src') !== source.url || movie.error) movie.src = source.url;
     if (!resume) {
-      movie.preload = 'metadata';
+      if (time > 0) movie.preload = 'metadata';
       return;
     }
     watchPlayback();
@@ -172,11 +175,6 @@ function loadMovie(time, resume) {
 
 function changeVersion() {
   updateLinks();
-  if (!play.hidden) {
-    movie.src = videoSources()[0].url;
-    statusLine.textContent = '';
-    return;
-  }
   loadMovie(movie.ended ? 0 : movie.currentTime, !movie.paused);
 }
 
@@ -195,25 +193,18 @@ languages.forEach(button => button.addEventListener('click', () => {
 }));
 quality.addEventListener('change', changeVersion);
 
-function startFilm(event) {
-  if (event.currentTarget === other && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+other.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (event.currentTarget === other) {
-    film = film === 'portrait' ? 'friday' : 'portrait';
-    updateLinks();
-    rememberSelection();
-  }
-  play.hidden = true;
-  movie.controls = true;
+  film = film === 'portrait' ? 'friday' : 'portrait';
+  updateLinks();
+  rememberSelection();
   loadMovie(0, true);
   movie.focus({ preventScroll: true });
   movie.scrollIntoView({ block: 'nearest' });
-}
+});
 
-play.addEventListener('click', startFilm);
-other.addEventListener('click', startFilm);
-play.hidden = false;
-movie.controls = false;
+retry.addEventListener('click', () => loadMovie(0, true));
 changeVersion();
 document.querySelector('.options').hidden = false;
 other.hidden = false;

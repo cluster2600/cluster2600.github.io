@@ -18,8 +18,8 @@
   <link rel="canonical" href="https://cluster2600.github.io/">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="font" href="assets/fonts/SelectricMono.otf" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="home.css?v=player-2">
-  <script src="home.js?v=player-2" defer></script>
+  <link rel="stylesheet" href="home.css?v=native-1">
+  <script src="home.js?v=native-1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,15 +67,7 @@
       </div>
       <figure id="film" aria-labelledby="film-title">
         <div class="screen">
-          <button id="filmSoundBtn" type="button" hidden aria-label="Play The Other Side of the Screen in English">
-            <img src="assets/video/portrait-poster.webp" alt="Maxime Grenu" width="1600" height="900" fetchpriority="high">
-            <span class="play">
-              <span class="play-icon" aria-hidden="true"></span>
-              <span id="play-label">Watch the film</span>
-              <span class="runtime">1:20</span>
-            </span>
-          </button>
-          <video id="profileFilm" src="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/portrait-en.mp4" poster="assets/video/portrait-poster.webp" data-original-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/" width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title">
+          <video id="profileFilm" src="assets/video/portrait-en-720.mp4" poster="assets/video/portrait-poster.webp" data-original-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/" width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title">
             <track kind="captions" label="English" srclang="en" src="assets/video/portrait-en.vtt">
             <track kind="captions" label="Français" srclang="fr" src="assets/video/portrait-fr.vtt">
           </video>
@@ -92,13 +84,14 @@
                 <span class="sr-only">Video resolution</span>
                 <select id="filmQuality">
                   <option value="1080">1080p HD</option>
-                  <option value="720">720p</option>
+                  <option value="720" selected>720p</option>
                 </select>
               </label>
             </div>
             <a id="transcript" href="portrait.html#en">Transcript</a>
           </div>
           <noscript>
+            <a href="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/portrait-en.mp4">Watch the original in English</a> ·
             <a href="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/portrait-fr.mp4" lang="fr">Voir le portrait en français</a>
             <p>Friday at Noon · The 160 TB recovery · 1:05</p>
             <p class="credit">This film uses an authorised AI clone of my voice.</p>
@@ -107,7 +100,8 @@
             <a href="film.html">Transcripts</a>
           </noscript>
           <p id="filmStatus" role="status"></p>
-          <a id="open-film" href="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/portrait-en.mp4">Open video directly ↗</a>
+          <button type="button" id="retry-film" hidden>Retry</button>
+          <a id="open-film" href="assets/video/portrait-en-720.mp4">Open video directly ↗</a>
           <p class="credit" hidden></p>
           <a id="other-film" href="?film=friday&amp;lang=en#film" hidden>
             <span class="play-icon" aria-hidden="true"></span>
