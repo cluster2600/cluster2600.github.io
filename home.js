@@ -46,18 +46,25 @@ let lang = (params.get('lang') || navigator.language).startsWith('fr') ? 'fr' : 
 const smallScreen = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 quality.value = navigator.connection?.saveData || smallScreen ? '720' : '1080';
 
+// Refresh only the portrait assets. The recovery film keeps its original URLs.
+function localAsset(name) {
+  return 'assets/video/' + name + (film === 'portrait' ? '?v=2' : '');
+}
+
 function videoSources() {
   const name = film + '-' + lang;
-  const hd = { url: 'assets/video/' + name + '.mp4', resolution: '1080' };
-  const mobile = { url: 'assets/video/' + name + '-720.mp4', resolution: '720' };
-  const originals = movie.dataset.originalBase;
+  const hd = { url: localAsset(name + '.mp4'), resolution: '1080' };
+  const mobile = { url: localAsset(name + '-720.mp4'), resolution: '720' };
+  const base = movie.dataset.originalBase;
+  const version = film === 'portrait' ? 'v2' : 'v1';
+  const originals = base && new URL('/' + version + '/', base).href;
   const full = [hd];
   if (originals) full.unshift({ url: originals + name + '.mp4', resolution: '1080' });
 
   // Independent HLS segments avoid byte-range requests against one large MP4.
   const compact = [mobile];
   if (originals && movie.canPlayType('application/vnd.apple.mpegurl')) {
-    const url = new URL('/hls/v1/' + name + '/index.m3u8', originals).href;
+    const url = new URL('/hls/' + version + '/' + name + '/index.m3u8', originals).href;
     compact.unshift({ url, resolution: '720' });
   }
   return quality.value === '720' ? compact.concat(full) : full.concat(compact);
@@ -70,18 +77,22 @@ function updateLinks() {
   title.textContent = films[film][lang][0];
   title.lang = lang;
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-  direct.href = 'assets/video/' + film + '-' + lang + '-720.mp4';
+  direct.href = localAsset(film + '-' + lang + '-720.mp4');
   retry.textContent = french ? 'Réessayer' : 'Retry';
   statusLine.lang = lang;
   direct.lang = lang;
   direct.textContent = french ? 'Ouvrir la vidéo directement ↗' : 'Open video directly ↗';
-  movie.poster = 'assets/video/' + poster + '.webp';
+  movie.poster = localAsset(poster + '.webp');
   transcript.href = films[film].transcript + '#' + lang;
   transcript.lang = lang;
   transcript.textContent = french ? 'Transcription' : 'Transcript';
-  credit.hidden = film !== 'friday';
+  credit.hidden = false;
   credit.lang = lang;
-  credit.textContent = french
+  credit.textContent = film === 'portrait'
+    ? (french
+      ? 'Photos d’archives animées par IA. Musique de Camille Saint-Saëns, Danse macabre.'
+      : 'AI-animated archive photos. Music by Camille Saint-Saëns, Danse macabre.')
+    : french
     ? 'La narration utilise un clone de ma voix avec mon autorisation. Le film mêle photos d’archives animées, illustrations générées par IA et simulation.'
     : 'AI narration uses an authorised clone of my voice. The film includes animated archive photos, AI illustrations and a simulation.';
   other.href = '?film=' + next + '&lang=' + lang + '#film';
@@ -90,7 +101,7 @@ function updateLinks() {
   other.querySelector('.subject').textContent = films[next][lang][1];
   other.querySelector('.runtime').textContent = films[next].duration;
   for (const track of movie.querySelectorAll('track')) {
-    const src = 'assets/video/' + film + '-' + track.srclang + '.vtt';
+    const src = localAsset(film + '-' + track.srclang + '.vtt');
     if (track.getAttribute('src') !== src) track.src = src;
   }
 }
