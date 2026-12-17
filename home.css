@@ -53,8 +53,7 @@ button { padding: 0; border: 0; background: transparent; }
 .masthead, .heading, .contact-info, .colophon { justify-content: space-between; }
 .menu { display: none; }
 .masthead { padding-block: 20px; border-bottom: 1px solid var(--ink); }
-.signature { gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: -.045em; min-height: 44px; }
-.glasses { width: 47px; color: var(--amber); }
+.signature { font-size: 22px; font-weight: 700; letter-spacing: -.045em; min-height: 44px; }
 #navigation { gap: clamp(18px, 3.25vw, 50px); font-size: 16px; font-weight: 500; }
 nav a, .colophon a { display: flex; align-items: center; min-height: 44px; }
 nav a:hover, .colophon a:hover, .more:hover, .story:hover .more { text-decoration: underline; }
@@ -272,8 +271,7 @@ footer :focus-visible { outline-color: var(--gold); }
   .colophon { align-items: start; flex-direction: column; padding-top: 24px; }
 }
 @media (max-width: 520px) {
-  .signature { gap: 8px; font-size: 19px; }
-  .glasses { width: 38px; }
+  .signature { font-size: 19px; }
   .label { font-size: 13px; }
   .film-info { display: grid; grid-template-columns: 1fr auto; }
   #film-title { grid-column: 1 / -1; margin-top: 6px; }
