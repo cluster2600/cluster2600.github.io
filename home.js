@@ -50,10 +50,10 @@ function videoSources() {
   const hd = { url: 'assets/video/' + name + '.mp4', resolution: '1080' };
   const mobile = { url: 'assets/video/' + name + '-720.mp4', resolution: '720' };
   const originals = movie.dataset.originalBase;
-  const sources = quality.value === '720' ? [mobile, hd] : [hd, mobile];
-  if (originals && quality.value === '1080') {
-    sources.unshift({ url: originals + name + '.mp4', resolution: '1080' });
-  }
+  const sources = [hd];
+  if (originals) sources.unshift({ url: originals + name + '.mp4', resolution: '1080' });
+  if (quality.value === '720') sources.unshift(mobile);
+  else sources.push(mobile);
   return sources;
 }
 
@@ -64,8 +64,8 @@ function updateLinks() {
   title.textContent = films[film][lang][0];
   title.lang = lang;
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-  play.href = videoSources()[0].url;
-  direct.href = play.href;
+  direct.href = movie.dataset.originalBase + film + '-' + lang + '.mp4';
+  statusLine.lang = lang;
   direct.lang = lang;
   direct.textContent = french ? 'Ouvrir la vidéo directement ↗' : 'Open video directly ↗';
   play.lang = lang;
@@ -93,50 +93,78 @@ function updateLinks() {
   }
 }
 
+let attemptId = 0;
+let stallTimer;
+
 function loadMovie(time, resume) {
   const sources = videoSources();
-  statusLine.lang = lang;
   statusLine.textContent = '';
-  direct.hidden = true;
   movie.lang = lang;
-  movie.preload = 'auto';
 
   function attempt() {
+    const id = ++attemptId;
+    clearTimeout(stallTimer);
     const source = sources.shift();
     quality.value = source.resolution;
-    direct.href = source.url;
-    movie.onloadedmetadata = () => {
-      if (time > 0) movie.currentTime = time;
-    };
-    movie.onerror = () => {
-      if (!movie.error || movie.error.code === MediaError.MEDIA_ERR_ABORTED) return;
-      direct.hidden = false;
+
+    function recover() {
+      if (id !== attemptId) return;
+      clearTimeout(stallTimer);
       if (sources.length) {
         time = movie.currentTime || time;
         statusLine.textContent = lang === 'fr' ? 'Essai d’une autre version…' : 'Trying another version…';
         attempt();
         return;
       }
-      movie.hidden = true;
+      ++attemptId;
+      movie.removeAttribute('src');
+      movie.load();
       play.hidden = false;
       statusLine.textContent = lang === 'fr'
         ? 'Lecture impossible. Réessayez ou ouvrez la vidéo directement.'
         : 'Couldn’t play the film. Try again or open the video directly.';
+    }
+
+    // A blocked host can leave play() pending without firing a media error.
+    function watchPlayback() {
+      clearTimeout(stallTimer);
+      const at = movie.currentTime;
+      stallTimer = setTimeout(() => {
+        if (id === attemptId && !movie.paused && movie.currentTime === at) recover();
+      }, 8000);
+    }
+
+    movie.onloadedmetadata = () => {
+      if (time > 0) movie.currentTime = time;
+    };
+    movie.onerror = () => {
+      if (movie.error && movie.error.code !== MediaError.MEDIA_ERR_ABORTED) recover();
+    };
+    movie.onwaiting = watchPlayback;
+    movie.onpause = () => {
+      if (movie.paused) clearTimeout(stallTimer);
     };
     movie.onplaying = () => {
+      clearTimeout(stallTimer);
       statusLine.textContent = '';
-      direct.hidden = true;
     };
-    movie.src = source.url;
-    movie.load();
-    if (resume) {
-      movie.play().catch(error => {
-        if (error.name !== 'NotAllowedError') return;
-        direct.hidden = false;
-        statusLine.textContent = lang === 'fr'
-          ? 'Appuyez sur Lecture pour continuer.' : 'Press play in the video controls to continue.';
-      });
+
+    if (movie.getAttribute('src') !== source.url || movie.error) movie.src = source.url;
+    if (!resume) {
+      movie.preload = 'metadata';
+      return;
     }
+    watchPlayback();
+    movie.play().catch(error => {
+      if (id !== attemptId || error.name === 'AbortError') return;
+      if (error.name !== 'NotAllowedError') {
+        recover();
+        return;
+      }
+      clearTimeout(stallTimer);
+      statusLine.textContent = lang === 'fr'
+        ? 'Appuyez sur Lecture pour continuer.' : 'Press play in the video controls to continue.';
+    });
   }
 
   attempt();
@@ -144,9 +172,9 @@ function loadMovie(time, resume) {
 
 function changeVersion() {
   updateLinks();
-  if (movie.hidden) {
+  if (!play.hidden) {
+    movie.src = videoSources()[0].url;
     statusLine.textContent = '';
-    direct.hidden = true;
     return;
   }
   loadMovie(movie.ended ? 0 : movie.currentTime, !movie.paused);
@@ -168,7 +196,7 @@ languages.forEach(button => button.addEventListener('click', () => {
 quality.addEventListener('change', changeVersion);
 
 function startFilm(event) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (event.currentTarget === other && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
   event.preventDefault();
   if (event.currentTarget === other) {
     film = film === 'portrait' ? 'friday' : 'portrait';
@@ -176,7 +204,7 @@ function startFilm(event) {
     rememberSelection();
   }
   play.hidden = true;
-  movie.hidden = false;
+  movie.controls = true;
   loadMovie(0, true);
   movie.focus({ preventScroll: true });
   movie.scrollIntoView({ block: 'nearest' });
@@ -184,6 +212,8 @@ function startFilm(event) {
 
 play.addEventListener('click', startFilm);
 other.addEventListener('click', startFilm);
-updateLinks();
+play.hidden = false;
+movie.controls = false;
+changeVersion();
 document.querySelector('.options').hidden = false;
 other.hidden = false;
