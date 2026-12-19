@@ -48,15 +48,15 @@ quality.value = navigator.connection?.saveData || smallScreen ? '720' : '1080';
 
 // Refresh only the portrait assets. The recovery film keeps its original URLs.
 function localAsset(name) {
-  return 'assets/video/' + name + (film === 'portrait' ? '?v=2' : '');
+  return 'assets/video/' + name + (film === 'portrait' ? '?v=3' : '');
 }
 
 function videoSources() {
   const name = film + '-' + lang;
   const hd = { url: localAsset(name + '.mp4'), resolution: '1080' };
   const mobile = { url: localAsset(name + '-720.mp4'), resolution: '720' };
-  const base = movie.dataset.originalBase;
-  const version = film === 'portrait' ? 'v2' : 'v1';
+  const base = film === 'portrait' ? movie.dataset.portraitBase : movie.dataset.originalBase;
+  const version = film === 'portrait' ? 'v3' : 'v1';
   const originals = base && new URL('/' + version + '/', base).href;
   const full = [hd];
   if (originals) full.unshift({ url: originals + name + '.mp4', resolution: '1080' });

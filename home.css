@@ -79,9 +79,12 @@ h1, h2, h3 { letter-spacing: -.05em; line-height: 1.03; }
 h1 { font-size: min(4.78vw, 72px); letter-spacing: -.05em; line-height: .99; }
 h1 em {
   color: var(--forest);
-  font: italic 1.105em/.97 Georgia, "Times New Roman", serif;
+  font: italic 1em/1 Georgia, "Times New Roman", serif;
   letter-spacing: -.046em;
 }
+.nvidia { margin-top: 22px; }
+.badges { display: flex; gap: 3px; }
+.badges img { width: clamp(24px, 3vw, 40px); }
 .invitation p {
   color: var(--body);
   font-size: clamp(17px, 1.42vw, 21px);
@@ -260,7 +263,10 @@ footer :focus-visible { outline-color: var(--gold); }
   .hero { display: flex; flex-direction: column; gap: 26px; align-items: stretch; padding-block: 38px 42px; }
   .location { margin-bottom: 18px; }
   h1 { font-size: min(11.4vw, 72px); }
-  .invitation p { display: none; }
+  h1 em { font-size: 1.075em; }
+  .nvidia { margin-top: 16px; }
+  .badges img { width: min(8vw, 40px); }
+  .invitation p { margin-top: 0; max-width: none; }
   .booking { width: 100%; }
   .runtime { font-size: 15px; }
   .film-info { gap: 0 16px; margin-top: 9px; }
