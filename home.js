@@ -31,7 +31,7 @@ const films = {
   portrait: {
     en: ['The Other Side of the Screen', 'Career portrait'],
     fr: ['De l’autre côté de l’écran', 'Mon parcours'],
-    duration: '1:20', transcript: 'portrait.html'
+    duration: '1:30', transcript: 'portrait.html'
   },
   friday: {
     en: ['Friday at Noon', 'The 160 TB recovery'],
@@ -48,7 +48,7 @@ quality.value = navigator.connection?.saveData || smallScreen ? '720' : '1080';
 
 // Refresh only the portrait assets. The recovery film keeps its original URLs.
 function localAsset(name) {
-  return 'assets/video/' + name + (film === 'portrait' ? '?v=3' : '');
+  return 'assets/video/' + name + (film === 'portrait' ? '?v=4' : '');
 }
 
 function videoSources() {
@@ -56,7 +56,7 @@ function videoSources() {
   const hd = { url: localAsset(name + '.mp4'), resolution: '1080' };
   const mobile = { url: localAsset(name + '-720.mp4'), resolution: '720' };
   const base = film === 'portrait' ? movie.dataset.portraitBase : movie.dataset.originalBase;
-  const version = film === 'portrait' ? 'v3' : 'v1';
+  const version = film === 'portrait' ? 'v4' : 'v1';
   const originals = base && new URL('/' + version + '/', base).href;
   const full = [hd];
   if (originals) full.unshift({ url: originals + name + '.mp4', resolution: '1080' });
@@ -90,8 +90,8 @@ function updateLinks() {
   credit.lang = lang;
   credit.textContent = film === 'portrait'
     ? (french
-      ? 'Photos d’archives animées par IA. Musique de Camille Saint-Saëns, Danse macabre.'
-      : 'AI-animated archive photos. Music by Camille Saint-Saëns, Danse macabre.')
+      ? 'Animation et retouche des portraits assistées par IA. Fanfare de Carolco, puis Danse macabre de Camille Saint-Saëns.'
+      : 'AI-assisted animation and portrait retouching. Carolco fanfare followed by Danse macabre by Camille Saint-Saëns.')
     : french
     ? 'La narration utilise un clone de ma voix avec mon autorisation. Le film mêle photos d’archives animées, illustrations générées par IA et simulation.'
     : 'AI narration uses an authorised clone of my voice. The film includes animated archive photos, AI illustrations and a simulation.';
