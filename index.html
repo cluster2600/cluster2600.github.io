@@ -8,18 +8,18 @@
   <meta property="og:title" content="AI data centers &amp; digital twins | Maxime Grenu">
   <meta property="og:description" content="I build AI data centers from digital twin to reality. I lead construction, commissioning and operations, and hold four NVIDIA certifications.">
   <meta property="og:url" content="https://cluster2600.github.io/">
-  <meta property="og:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp?v=4">
+  <meta property="og:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp?v=5">
   <meta property="og:image:alt" content="Maxime Grenu in The Other Side of the Screen">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI data centers &amp; digital twins | Maxime Grenu">
   <meta name="twitter:description" content="I build AI data centers from digital twin to reality. I lead construction, commissioning and operations, and hold four NVIDIA certifications.">
-  <meta name="twitter:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp?v=4">
+  <meta name="twitter:image" content="https://cluster2600.github.io/assets/video/portrait-poster.webp?v=5">
   <link rel="canonical" href="https://cluster2600.github.io/">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="font" href="assets/fonts/SelectricMono.otf" type="font/otf" crossorigin>
   <link rel="stylesheet" href="home.css?v=datacenter-1">
-  <script src="home.js?v=portrait-cinema-4" defer></script>
+  <script src="home.js?v=portrait-cinema-5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +40,8 @@
     "knowsAbout": ["AI data centers", "Digital twins", "Data center commissioning", "AI infrastructure", "GPU clusters", "HPC", "Kubernetes", "OpenShift", "WEKA", "InfiniBand", "regulated banking systems"]
   }
   </script>
+  <link rel="stylesheet" href="chapters.css">
+  <script src="chapters.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -47,7 +49,7 @@
     <a class="signature" href="#top">Maxime Grenu</a>
     <button class="menu label" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu<span aria-hidden="true"></span></button>
     <nav id="navigation" aria-label="Main">
-      <a href="#experience">Work</a>
+      <a href="#decisions">Work</a>
       <a href="software.html">Software</a>
       <a href="writing.html">Writing</a>
       <a href="personal.html">Beyond the CV</a>
@@ -71,11 +73,11 @@
       </div>
       <figure id="film" aria-labelledby="film-title">
         <div class="screen">
-          <video id="profileFilm" src="assets/video/portrait-en-720.mp4?v=4" poster="assets/video/portrait-poster.webp?v=4" data-portrait-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/" data-original-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/" width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title">
-            <track kind="captions" label="English" srclang="en" src="assets/video/portrait-en.vtt?v=4">
-            <track kind="captions" label="Français" srclang="fr" src="assets/video/portrait-fr.vtt?v=4">
+          <video id="profileFilm" src="assets/video/portrait-en-720.mp4?v=5" poster="assets/video/portrait-poster.webp?v=5" data-portrait-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/" data-original-base="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/" width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title">
+            <track kind="captions" label="English" srclang="en" src="assets/video/portrait-en.vtt?v=5">
+            <track kind="captions" label="Français" srclang="fr" src="assets/video/portrait-fr.vtt?v=5">
           </video>
-          <a id="direct-poster" href="assets/video/portrait-en-720.mp4?v=4" hidden>
+          <a id="direct-poster" href="assets/video/portrait-en-720.mp4?v=5" hidden>
             <img alt="" width="1280" height="720">
             <span>Play video directly ↗</span>
           </a>
@@ -99,8 +101,8 @@
             <a id="transcript" href="portrait.html#en">Transcript</a>
           </div>
           <noscript>
-            <a href="assets/video/portrait-en.mp4?v=4">Watch the original in English</a> ·
-            <a href="assets/video/portrait-fr.mp4?v=4" lang="fr">Voir le portrait en français</a>
+            <a href="assets/video/portrait-en.mp4?v=5">Watch the original in English</a> ·
+            <a href="assets/video/portrait-fr.mp4?v=5" lang="fr">Voir le portrait en français</a>
             <p>Friday at Noon · The 160 TB recovery · 1:05</p>
             <p class="credit">This film uses an authorised AI clone of my voice.</p>
             <a href="https://cluster2600-portfolio-films.career-ops-kitesurf-worker.workers.dev/v1/friday-en.mp4">English</a> ·
@@ -109,7 +111,7 @@
           </noscript>
           <p id="filmStatus" role="status"></p>
           <button type="button" id="retry-film" hidden>Retry</button>
-          <a id="open-film" href="assets/video/portrait-en-720.mp4?v=4">Open video directly ↗</a>
+          <a id="open-film" href="assets/video/portrait-en-720.mp4?v=5">Open video directly ↗</a>
           <p class="credit" hidden></p>
           <a id="other-film" href="?film=friday&amp;lang=en#film" hidden>
             <span class="play-icon" aria-hidden="true"></span>
@@ -124,50 +126,93 @@
       </div>
     </section>
 
+    <section id="decisions" aria-labelledby="decisions-title">
+      <div class="heading">
+        <h2 id="decisions-title">Inside the server room</h2>
+        <div class="dates" role="group" aria-label="Choose a chapter">
+          <button aria-pressed="false" aria-controls="visit">2009</button>
+          <button aria-pressed="false" aria-controls="lab">2013</button>
+          <button aria-pressed="true" aria-controls="today">Today</button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <article class="chapter" id="visit" hidden>
+          <div>
+            <p class="label">January 2009</p>
+            <h3>How many servers <em>fit in one room?</em></h3>
+            <p>I’d worked on servers for years. One day I walked into the server room at work and tried to take in the scale of it. My guess that afternoon was about 300 machines.</p>
+            <button class="more" data-go="lab">Explore the miniature lab <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="estimate" aria-label="Illustration of an estimate of three hundred servers">
+            <span class="label">A rough count</span><b>≈ 300</b><span class="label">Servers &nbsp; / &nbsp; One room</span>
+          </div>
+        </article>
+        <article class="chapter" id="lab" hidden>
+          <div>
+            <p class="label">AT&amp;T &nbsp; / &nbsp; Bratislava</p>
+            <h3>A data center <em>in miniature.</em></h3>
+            <p>At AT&amp;T, I designed a local lab that reproduced the technologies our teams used in production. I coordinated the teams that brought the equipment and systems together.</p>
+            <button class="more" data-go="today">What I test today <span aria-hidden="true">→</span></button>
+          </div>
+          <figure><img src="assets/team-original.webp" width="1280" height="528" alt="The AT&amp;T team, gathered outside"><figcaption>From my time with the team in Bratislava.</figcaption></figure>
+        </article>
+        <article class="chapter" id="today">
+          <div>
+            <p class="label">Twin-45 &nbsp; / &nbsp; Digital twin</p>
+            <h3>Two containers.<br><em>One server room.</em></h3>
+            <p>I created Twin-45 to see how 18 containers could work as one AI data center. Seven pairs house 57 compute racks with 4,104 GPUs. Two pairs hold shared equipment. I test how weather, load and equipment failures affect cooling.</p>
+            <a class="more" href="twin45/index.html#film">Watch the design film <span aria-hidden="true">→</span></a>
+          </div>
+          <figure><img src="assets/video/twin45-cutaway.webp" width="1600" height="900" alt="Cutaway of two joined 45-foot containers with a row of eight GPU racks and cooling equipment"><figcaption>Twin-45 &nbsp; · &nbsp; Inside a pair of 45-foot containers.</figcaption></figure>
+        </article>
+      </div>
+    </section>
+
     <section id="experience" aria-labelledby="work-title">
       <div class="heading">
         <h2 id="work-title">Selected work</h2>
         <a class="more" href="experience.html">Full experience <span aria-hidden="true">→</span></a>
       </div>
       <div class="stories">
-        <a class="story" href="twin45/#film">
-          <img src="twin45/assets/stills/winter_aerial.jpg" width="1600" height="900" loading="lazy" alt="Aerial rendering of the nine modules in the Twin-45 digital twin">
-          <p class="label"><span>01</span> Design</p>
-          <h3>A digital twin for an AI data center</h3>
-          <p>In Twin-45, I model 4,104 GPUs in 57 compute racks. I use 22 scenarios to explore how weather, load and equipment faults affect cooling.</p>
-          <span class="more">Watch the design film <span aria-hidden="true">→</span></span>
+        <a class="story" href="experience.html#ehl-singapore">
+          <img src="assets/ehl/singapore-campus.jpg" width="1400" height="980" loading="lazy" alt="Kinloss House, EHL Singapore campus">
+          <p class="label"><span>01</span> EHL</p>
+          <h3>Building in Singapore from Lausanne</h3>
+          <p>I redesigned the campus network, selected the equipment and led the rollout with a local partner while international travel was restricted.</p>
+          <span class="more">See the campus project <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="story" href="experience.html#work-flowbank">
+          <img src="assets/work/datacenter-cabinets.jpg" width="800" height="450" loading="lazy" alt="An illustrative view of data center racks and cable trays">
+          <p class="label"><span>02</span> FlowBank</p>
+          <h3>Five data centers, one team</h3>
+          <p>I led 12 people across cloud and on-site operations. We ran the bank’s infrastructure and supported recurring audits.</p>
+          <span class="more">See my operating role <span aria-hidden="true">→</span></span>
         </a>
         <a class="story" id="work-licorn" href="experience.html#work-licorn">
           <img src="assets/licorn-public.jpg" width="800" height="450" alt="Licorn emblem" loading="lazy">
-          <p class="label"><span>02</span> Build</p>
-          <h3>Two AI platforms</h3>
-          <p>At Licorn and OriginAI, I designed production infrastructure for multiple language models, from GPU compute to data protection.</p>
+          <p class="label"><span>03</span> Licorn &amp; OriginAI</p>
+          <h3>Two AI platforms in production</h3>
+          <p>I designed the systems behind two AI products, from the GPUs serving the models to the controls protecting personal data.</p>
           <span class="more">Explore the architecture <span aria-hidden="true">→</span></span>
         </a>
-        <a class="story" id="att-2013" href="experience.html#att-2013">
-          <img src="assets/team-original.webp" width="800" height="450" alt="A team photograph from my AT&amp;T years" loading="lazy">
-          <p class="label"><span>03</span> Lead</p>
-          <h3>The 160 TB recovery</h3>
-          <p>A missing driver stalled the restore. I rebuilt the boot image and trained teams in three countries. The last server came back on Friday at noon.</p>
-          <span class="more">Read the recovery story <span aria-hidden="true">→</span></span>
-        </a>
       </div>
+      <p class="byline">Campus photo © Derek Swalwell / EHL Group. Data center photo from Unsplash, for illustration.</p>
     </section>
 
     <div class="library">
       <section id="open-source" aria-labelledby="projects-title">
         <h2 id="projects-title">Software</h2>
+        <a href="https://github.com/NVIDIA/kvpress/pull/192">
+          <h3>Why did the order of the questions matter?</h3>
+          <p>In NVIDIA’s kvpress, a previous question could change how the next one was processed. I made each run start fresh. NVIDIA merged the change in March 2026.</p>
+        </a>
         <a href="software.html#porscheparts">
           <h3>PorscheParts</h3>
           <p>Classic 911 components studied through scans, code and simulation.</p>
         </a>
-        <a href="software.html#qwen-picogk">
-          <h3>Qwen and PicoGK</h3>
-          <p>Generating geometry from engineering instructions.</p>
-        </a>
-        <a href="opensource/">
+        <a href="opensource/index.html">
           <h3>Open-source contributions</h3>
-          <p>Browse the repositories and the pull requests behind them.</p>
+          <p>Explore my contributions to Megatron-LM, CUDA Python and other projects.</p>
         </a>
         <a class="more" href="software.html">All software <span aria-hidden="true">→</span></a>
       </section>
