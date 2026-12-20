@@ -1,0 +1,75 @@
+name: Sync portfolio mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  deployments: read
+  contents: read
+
+concurrency:
+  group: portfolio-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'cluster2600/cluster2600.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - name: Wait for this revision to go live on GitHub Pages
+        id: primary
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          for attempt in {1..60}; do
+            deploy=$(gh api "$repo/deployments?environment=github-pages&sha=$GITHUB_SHA&per_page=1" --jq '.[0].id // empty')
+            if [[ -n "$deploy" ]]; then
+              state=$(gh api "$repo/deployments/$deploy/statuses?per_page=1" --jq '.[0].state // empty')
+              case "$state" in
+                success) echo "ready=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+                inactive) echo "Already superseded"; exit 0 ;;
+                failure|error) echo "::error::Primary Pages deployment failed"; exit 1 ;;
+              esac
+            elif [[ $(gh api "$repo/commits/main" --jq .sha) != "$GITHUB_SHA" ]]; then
+              echo "Superseded before deployment"
+              exit 0
+            fi
+            echo "Waiting for Pages ($attempt/60)"
+            sleep 10
+          done
+          echo "::error::No successful Pages deployment for $GITHUB_SHA"
+          exit 1
+
+      - name: Run the mirror workflow on its main branch
+        if: steps.primary.outputs.ready == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_MIRROR_ACTIONS }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Missing the mirror-only Actions identity}"
+          gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
+            repos/maximedegrenus/maximedegrenus.github.io/actions/workflows/publish-mirror.yml/dispatches \
+            -f ref=main --silent
+
+      - name: Verify the public revision
+        if: steps.primary.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..60}; do
+            live=$(curl -qfsS --max-time 8 "https://maximedegrenus.github.io/source-revision.txt?run=$GITHUB_RUN_ID&try=$attempt" || true)
+            if [[ "$live" == "$GITHUB_SHA" ]]; then
+              echo "Both sites serve $live"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Mirror has not confirmed $GITHUB_SHA"
+          exit 1
