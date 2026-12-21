@@ -4,7 +4,7 @@
 .dates button:hover,.dates button[aria-pressed=true] { color:var(--ink); border-color:var(--amber); }
 .chapter { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); gap:var(--gap); align-items:center; min-height:min(32vw,445px); }
 .chapter h3 { font-size:clamp(36px,3.9vw,60px); line-height:1.03; text-wrap:balance; }
-.chapter h3 em { color:var(--forest); font:italic 1em/1.04 Georgia,serif; letter-spacing:-.053em; }
+.chapter h3 em { color:var(--blue); font:italic 1em/1.04 Georgia,serif; letter-spacing:-.053em; }
 .chapter .label { color:var(--amber); margin:0 0 18px; }
 .chapter h3 + p { margin:20px 0 16px; font-size:clamp(17px,1.35vw,20px); color:var(--body); line-height:1.5; letter-spacing:-.015em; max-width:42ch; }
 .chapter .more { text-align:left; }

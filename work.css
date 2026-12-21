@@ -18,12 +18,12 @@
 
 .licorn-case-study { margin-top: 26px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
 .licorn-case-study .work-visual { margin-top: 0; }
-.licorn-product video { display: block; width: 100%; height: auto; background: #004c54; }
-.licorn-engineering { padding: 20px; background: #eef6f5; border-top: 3px solid #007d80; }
-.case-eyebrow { font-size: 10px; color: #32646a; margin-bottom: 12px; }
+.licorn-product video { display: block; width: 100%; height: auto; background: var(--ink); }
+.licorn-engineering { padding: 20px; background: #edf1fa; border-top: 3px solid var(--sig); }
+.case-eyebrow { font-size: 10px; color: var(--sig); margin-bottom: 12px; }
 .licorn-engineering h4 { margin: 0 0 20px; font-size: 20px; font-weight: 400; line-height: 1.4; }
-.engineering-layer { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding-block: 14px; border-top: 1px solid #b8d4d2; }
-.engineering-layer > span { font-size: 11px; color: #32646a; padding-top: 3px; }
+.engineering-layer { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding-block: 14px; border-top: 1px solid var(--line); }
+.engineering-layer > span { font-size: 11px; color: var(--sig); padding-top: 3px; }
 .engineering-layer h5 { margin: 0 0 5px; font-size: 14px; font-weight: 400; }
 .engineering-layer p { font-size: 12px; line-height: 1.6; color: var(--muted); }
 .paper-entry { padding-bottom: 28px; }
