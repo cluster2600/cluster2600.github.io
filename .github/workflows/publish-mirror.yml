@@ -2,74 +2,134 @@ name: Publish synchronized site
 
 on:
   schedule:
-    - cron: '3-58/5 * * * *'
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths: ['.github/workflows/publish-mirror.yml']
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
+permissions: {}
 concurrency:
   group: synchronized-pages
   cancel-in-progress: false
 
 jobs:
+  check:
+    if: github.repository == 'maximedegrenus/maximedegrenus.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
+      publish: ${{ steps.source.outputs.publish }}
+      record: ${{ steps.source.outputs.record }}
+    steps:
+      - name: Compare the latest successful Pages release with the live mirror
+        id: source
+        shell: python
+        run: |
+          import datetime, json, os, re, subprocess
+          api = 'https://api.github.com/repos/cluster2600/cluster2600.github.io/deployments'
+          def get(url):
+              return subprocess.check_output(['curl', '-qfsS', '--retry', '2', '--max-time', '15', url])
+          for d in json.loads(get(api + '?environment=github-pages&ref=main')):
+              if d['ref'] != 'main' or d['environment'] != 'github-pages':
+                  continue
+              statuses = json.loads(get(f"{api}/{int(d['id'])}/statuses?per_page=1"))
+              if statuses and statuses[0]['state'] == 'success':
+                  revision = d['sha']
+                  break
+          else:
+              raise SystemExit('No successful primary Pages release found')
+          if not re.fullmatch('[a-f0-9]{40}', revision):
+              raise SystemExit('Bad primary revision')
+          try:
+              current = get('https://maximedegrenus.github.io/source-revision.txt').decode().strip()
+          except subprocess.CalledProcessError:
+              current = ''
+          publish = current != revision or os.environ['GITHUB_EVENT_NAME'] != 'schedule'
+          month = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m')
+          try:
+              state = get('https://raw.githubusercontent.com/maximedegrenus/maximedegrenus.github.io/main/.github/mirror-state.txt').decode().split()
+          except subprocess.CalledProcessError:
+              state = []
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print(f'revision={revision}', file=out)
+              print('publish=' + str(publish).lower(), file=out)
+              print('record=' + str(publish or state[:2] != [month, revision]).lower(), file=out)
+
   publish:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Read the shared source
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           repository: cluster2600/cluster2600.github.io
-          ref: main
+          ref: ${{ needs.check.outputs.revision }}
           path: site
           persist-credentials: false
-
-      - name: Check for a new source revision
-        id: source
+      - name: Adapt the public address
         env:
-          EVENT_NAME: ${{ github.event_name }}
-        shell: bash
+          REVISION: ${{ needs.check.outputs.revision }}
         run: |
           set -euo pipefail
-          revision=$(git -C site rev-parse HEAD)
-          published=$(curl --fail --silent --show-error --max-time 20 https://maximedegrenus.github.io/source-revision.txt || true)
-          if [ "$revision" != "$published" ] || [ "$EVENT_NAME" != schedule ]; then
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          fi
-          echo "$revision" > site/source-revision.txt
-
-      - name: Adapt the public address
-        if: steps.source.outputs.changed == 'true'
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          page = Path('site/index.html')
-          html = page.read_text(encoding='utf-8')
-          html = html.replace('content="https://cluster2600.github.io/', 'content="https://maximedegrenus.github.io/')
-          page.write_text(html, encoding='utf-8')
-          assert Path('site/assets/team-original.webp').is_file()
-          PY
-
-      - name: Configure Pages
-        if: steps.source.outputs.changed == 'true'
-        uses: actions/configure-pages@v5
-
-      - name: Package the synchronized site
-        if: steps.source.outputs.changed == 'true'
-        uses: actions/upload-pages-artifact@v4
+          test "$(git -C site rev-parse HEAD)" = "$REVISION"
+          test -z "$(find site -type l -print -quit)"
+          test -f site/assets/team-original.webp
+          sed 's|content="https://cluster2600\.github\.io/|content="https://maximedegrenus.github.io/|g' site/index.html > "$RUNNER_TEMP/index.html"
+          mv "$RUNNER_TEMP/index.html" site/index.html
+          echo "$REVISION" > site/source-revision.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
-
-      - name: Publish the synchronized site
-        if: steps.source.outputs.changed == 'true'
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: [check, publish]
+    if: >-
+      !cancelled() && needs.check.result == 'success' && needs.check.outputs.record == 'true' &&
+      (needs.publish.result == 'success' || needs.check.outputs.publish == 'false')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: .github
+      - name: Record a verified release or monthly comparison on the mirror
+        env:
+          REVISION: ${{ needs.check.outputs.revision }}
+        run: |
+          set -euo pipefail
+          primary=https://cluster2600.github.io
+          mirror=https://maximedegrenus.github.io
+          cd "$RUNNER_TEMP"
+          for _ in {1..30}; do
+            if live=$(curl -qfsS --max-time 10 "$mirror/source-revision.txt?v=$REVISION") && [[ "$live" == "$REVISION" ]] &&
+               curl -qfsS --max-time 10 "$primary/?v=$REVISION" -o primary.html &&
+               curl -qfsS --max-time 10 "$mirror/?v=$REVISION" -o mirror.html &&
+               sed 's|content="https://cluster2600\.github\.io/|content="https://maximedegrenus.github.io/|g' primary.html | cmp -s - mirror.html; then
+              echo "$(date -u +%Y-%m) $REVISION $(sha256sum mirror.html | cut -d' ' -f1)" > "$GITHUB_WORKSPACE/.github/mirror-state.txt"
+              cd "$GITHUB_WORKSPACE"
+              git add .github/mirror-state.txt
+              git diff --cached --quiet && exit 0
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Verify live portfolio mirror at $REVISION"
+              git push origin HEAD:main
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'The live sites do not match the published revision' >&2
+          exit 1
